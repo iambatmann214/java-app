@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>JavaCraft — Java Mastery Guide</title>
+  <meta name="description" content="Learn Java from basics to mastery in simple English with runnable code examples, dark mode, auto-resume, and 115+ practice MCQs — offline ready.">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JavaCraft">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+/* =========================================================
+   JavaCraft — Eye-Friendly Dark Mode Design System
+   With crisp Java syntax highlighting & copyable code cards
+   ========================================================= */
+
+:root {
+  --bg: #0d1117;
+  --bg-elevated: #121822;
+  --surface: #161d29;
+  --surface-2: #1d2636;
+  --surface-hover: #243044;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.25);
+
+  --text: #e6edf3;
+  --text-body: #cbd5e1;
+  --text-muted: #8b9bb4;
+  --text-faint: #64748b;
+
+  /* 4 Part accent palette */
+  --p1: #fb923c;
+  --p1-soft: rgba(251, 146, 60, 0.13);
+  --p2: #38bdf8;
+  --p2-soft: rgba(56, 189, 248, 0.13);
+  --p3: #a78bfa;
+  --p3-soft: rgba(167, 139, 250, 0.13);
+  --p4: #34d399;
+  --p4-soft: rgba(52, 211, 153, 0.13);
+
+  --accent: #fb923c;
+  --accent-soft: rgba(251, 146, 60, 0.14);
+
+  /* Callouts */
+  --analogy: #fbbf24;
+  --analogy-bg: rgba(251, 191, 36, 0.09);
+  --tip: #38bdf8;
+  --tip-bg: rgba(56, 189, 248, 0.09);
+  --important: #34d399;
+  --important-bg: rgba(52, 211, 153, 0.09);
+  --mistake: #fb7185;
+  --mistake-bg: rgba(251, 113, 133, 0.09);
+  --remember: #a78bfa;
+  --remember-bg: rgba(167, 139, 250, 0.09);
+  --interview: #fb923c;
+  --interview-bg: rgba(251, 146, 60, 0.09);
+  --revision: #2dd4bf;
+  --revision-bg: rgba(45, 212, 191, 0.08);
+
+  /* Syntax colors (gentle One-Dark / GitHub Dark inspired) */
+  --syn-kw: #ff7b72;
+  --syn-type: #79c0ff;
+  --syn-str: #a5d6ff;
+  --syn-num: #f2cc60;
+  --syn-cmt: #7d8590;
+  --syn-ann: #d2a8ff;
+  --syn-fn: #7ee787;
+
+  --danger: #f87171;
+  --font-size: 16px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --topbar-h: 58px;
+  --bottom-nav-h: 64px;
+  --sidebar-w: 296px;
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+}
+
+html[data-shade="midnight"] {
+  --bg: #05070b;
+  --bg-elevated: #0b0f16;
+  --surface: #10151e;
+  --surface-2: #161d29;
+  --surface-hover: #1f293a;
+  --text: #e2e8f0;
+  --text-body: #b8c4d4;
+}
+
+html[data-shade="warm"] {
+  --bg: #141210;
+  --bg-elevated: #1a1714;
+  --surface: #211d19;
+  --surface-2: #2a2520;
+  --surface-hover: #342e27;
+  --border: rgba(214, 197, 173, 0.14);
+  --border-strong: rgba(214, 197, 173, 0.26);
+  --text: #f0e6d6;
+  --text-body: #d8ccb8;
+  --text-muted: #a89984;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: var(--font-size);
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select { font-family: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  color: #fdba74;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+html[data-shade="slate"] code { color: #79c0ff; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+
+/* App Shell */
+.app-shell { min-height: 100vh; display: flex; }
+
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 60;
+  transform: translateX(-100%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: env(safe-area-inset-top);
+}
+.sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }
+
+.sidebar-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(3px);
+  z-index: 55; opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.sidebar-backdrop.show { opacity: 1; pointer-events: auto; }
+
+.sidebar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+}
+
+.brand-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: none; padding: 0; cursor: pointer; text-align: left;
+}
+.brand-icon { border-radius: 9px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-size: 1rem; font-weight: 700; color: var(--text); }
+.brand-sub { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+
+.sidebar-progress { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.progress-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.progress-pct { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+.progress-track { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3), var(--p4)); border-radius: 99px; transition: width 0.4s ease; }
+.progress-meta { margin-top: 6px; font-size: 0.72rem; color: var(--text-faint); }
+
+.sidebar-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 30px; }
+.nav-vol-group { margin-bottom: 10px; }
+.nav-vol-title { display: flex; align-items: center; gap: 8px; padding: 8px 10px 4px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.nav-vol-dot { width: 8px; height: 8px; border-radius: 99px; flex-shrink: 0; }
+
+.nav-chapter-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; background: transparent; border: none; border-radius: 9px;
+  font-size: 0.83rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
+}
+.nav-chapter-btn:hover { background: var(--surface); }
+.nav-chapter-btn .chev { transition: transform 0.2s ease; color: var(--text-faint); flex-shrink: 0; }
+.nav-chapter-btn.expanded .chev { transform: rotate(90deg); }
+
+.nav-section-list { display: none; padding: 2px 0 6px 10px; }
+.nav-section-list.open { display: block; }
+
+.nav-sec-btn {
+  width: 100%; display: flex; align-items: center; gap: 9px;
+  padding: 7px 10px; background: transparent; border: none; border-radius: 8px;
+  font-size: 0.79rem; color: var(--text-muted); cursor: pointer; text-align: left; line-height: 1.3;
+}
+.nav-sec-btn:hover { background: var(--surface); color: var(--text); }
+.nav-sec-btn.active { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.nav-sec-status {
+  width: 16px; height: 16px; border-radius: 99px; border: 1.5px solid var(--border-strong);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 0.62rem; color: transparent;
+}
+.nav-sec-btn.done .nav-sec-status { background: var(--important); border-color: var(--important); color: #052016; font-weight: 800; }
+
+/* Main & Topbar */
+.main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: calc(var(--topbar-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 12px 0;
+  background: rgba(13, 17, 23, 0.88);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+html[data-shade="midnight"] .topbar { background: rgba(5, 7, 11, 0.9); }
+html[data-shade="warm"] .topbar { background: rgba(20, 18, 16, 0.9); }
+
+.topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.topbar-title-wrap { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.topbar-eyebrow { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title { font-size: 0.92rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: none; background: transparent;
+  color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface); color: var(--text); }
+.icon-btn.bookmarked { color: var(--p1); }
+
+.scroll-progress-bar {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--accent), #fbbf24); transition: width 0.08s linear;
+}
+
+/* Popover & Search */
+.prefs-popover {
+  position: fixed; top: calc(var(--topbar-h) + env(safe-area-inset-top) + 6px); right: 12px;
+  width: 280px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); z-index: 70;
+}
+.prefs-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); }
+.font-controls, .theme-pills { display: flex; align-items: center; gap: 6px; }
+.font-size-val { font-size: 0.78rem; color: var(--text-muted); min-width: 34px; text-align: center; }
+.chip-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text-body); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+}
+.chip-btn:hover { background: var(--surface-hover); color: var(--text); }
+.chip-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.prefs-footer { padding-top: 10px; text-align: center; }
+.text-danger-btn { background: none; border: none; color: var(--danger); font-size: 0.76rem; cursor: pointer; padding: 4px 8px; }
+
+.search-overlay {
+  position: fixed; inset: 0; background: rgba(5, 7, 11, 0.76); backdrop-filter: blur(6px);
+  z-index: 80; display: flex; justify-content: center; align-items: flex-start; padding: 70px 14px 20px;
+}
+.search-overlay[hidden] { display: none; }
+.search-panel {
+  width: 100%; max-width: 600px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); max-height: 75vh; display: flex; flex-direction: column;
+}
+.search-input-wrap { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+.search-input-wrap input { flex: 1; background: none; border: none; outline: none; font-size: 0.96rem; color: var(--text); padding: 6px 0; }
+.search-results { overflow-y: auto; padding: 8px; }
+.search-item { width: 100%; display: flex; flex-direction: column; gap: 2px; padding: 11px 12px; background: transparent; border: none; border-radius: 10px; text-align: left; cursor: pointer; }
+.search-item:hover { background: var(--surface-2); }
+.search-item-meta { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.search-item-title { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.search-item-snippet { font-size: 0.78rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.search-empty { padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+
+/* Install Banner */
+.install-banner {
+  margin: 12px auto 0; width: calc(100% - 28px); max-width: 780px;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.14), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(251, 146, 60, 0.32); border-radius: var(--radius);
+  padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.install-banner[hidden] { display: none; }
+.install-banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.install-banner-left img { border-radius: 8px; flex-shrink: 0; }
+.install-banner-left strong { display: block; font-size: 0.88rem; color: var(--text); }
+.install-banner-left span { display: block; font-size: 0.74rem; color: var(--text-muted); }
+.install-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Content Area */
+.content-area {
+  flex: 1; width: 100%; max-width: 830px; margin: 0 auto;
+  padding: 20px 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 34px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 11px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: 9px; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #f97316);
+  border-color: transparent; color: #0b1120; font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-success { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+
+/* HOME */
+.hero-card {
+  background: linear-gradient(145deg, #241914 0%, #161d29 52%, #171e2d 100%);
+  border: 1px solid var(--border-strong); border-radius: 20px; padding: 26px 22px; margin-bottom: 18px;
+}
+html[data-shade="midnight"] .hero-card { background: linear-gradient(145deg, #17100c 0%, #0d121a 60%, #101520 100%); }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px;
+  background: rgba(251, 146, 60, 0.15); border: 1px solid rgba(251, 146, 60, 0.3);
+  color: #fdba74; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+}
+.hero-title { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.22; color: var(--text); letter-spacing: -0.02em; }
+.hero-desc { margin: 0 0 18px; font-size: 0.94rem; color: var(--text-muted); max-width: 58ch; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.stat-pill { background: rgba(13, 17, 23, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.stat-val { display: block; font-size: 1.15rem; font-weight: 800; color: var(--text); }
+.stat-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.resume-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--surface); border: 1px solid rgba(251, 146, 60, 0.38);
+  border-radius: 16px; padding: 16px 18px; margin-bottom: 22px; cursor: pointer;
+}
+.resume-card:hover { background: var(--surface-2); }
+.resume-eyebrow { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
+.resume-title { font-size: 1rem; font-weight: 700; color: var(--text); margin: 2px 0 3px; }
+.resume-meta { font-size: 0.78rem; color: var(--text-muted); }
+.resume-cta { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: #0b1120; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.section-heading { margin: 24px 0 12px; font-size: 1rem; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+
+/* Learning Path Cards */
+.vol-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.vol-card {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px; cursor: pointer; text-align: left; overflow: hidden;
+}
+.vol-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--card-color, var(--accent)); }
+.vol-card:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.vol-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.vol-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--card-color, var(--accent)); padding: 3px 8px; border-radius: 99px; background: var(--card-soft, var(--accent-soft)); }
+.vol-pct { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.vol-card h3 { margin: 4px 0; font-size: 1.06rem; color: var(--text); }
+.vol-card p { margin: 0 0 12px; font-size: 0.83rem; color: var(--text-muted); line-height: 1.48; }
+.vol-card .progress-track { height: 5px; }
+.vol-card .progress-fill { background: var(--card-color, var(--accent)); }
+
+.tip-card { margin-top: 22px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 15px 16px; font-size: 0.84rem; color: var(--text-muted); }
+.tip-card strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+/* CHAPTER LIST */
+.chapter-block { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.chapter-block-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.chapter-num-pill { display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--card-color, var(--accent)); background: var(--card-soft, var(--accent-soft)); padding: 3px 9px; border-radius: 99px; margin-bottom: 4px; }
+.chapter-block h3 { margin: 0; font-size: 1.06rem; color: var(--text); }
+.chapter-block-sub { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+.topic-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid transparent;
+  cursor: pointer; text-align: left;
+}
+.topic-row:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.topic-row.active { border-color: var(--accent); }
+.topic-row-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.topic-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--card-color, var(--accent)); flex-shrink: 0; min-width: 34px; }
+.topic-title { font-size: 0.88rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.topic-meta { font-size: 0.72rem; color: var(--text-faint); }
+.topic-check { width: 22px; height: 22px; border-radius: 99px; border: 1.5px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; font-size: 0.72rem; }
+.topic-row.done .topic-check { background: var(--important); border-color: var(--important); color: #052016; font-weight: 800; }
+
+/* LESSON VIEW */
+.lesson-header { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.lesson-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.badge-muted { background: var(--surface-2); color: var(--text-muted); }
+.lesson-title { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.24; color: var(--text); letter-spacing: -0.02em; }
+.lesson-tldr { margin: 0; font-size: 0.98rem; color: var(--text-muted); line-height: 1.55; }
+
+.lesson-body { display: flex; flex-direction: column; gap: 16px; }
+.lesson-body p { margin: 0; color: var(--text-body); line-height: 1.76; }
+.lesson-body h3 { margin: 12px 0 -4px; font-size: 1.12rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.lesson-body h3::before { content: ""; width: 4px; height: 1.05em; border-radius: 99px; background: var(--accent); flex-shrink: 0; }
+.lead-label { color: var(--text); font-weight: 700; }
+
+.lesson-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.lesson-list li { position: relative; padding-left: 20px; color: var(--text-body); line-height: 1.65; }
+.lesson-list li::before { content: ""; position: absolute; left: 4px; top: 0.68em; width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
+
+.lesson-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 10px; }
+.lesson-steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; color: var(--text-body); line-height: 1.6; }
+.lesson-steps li::before { content: counter(step); min-width: 24px; height: 24px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; flex-shrink: 0; }
+
+.simple-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; }
+.mini-card strong { display: block; color: var(--text); font-size: 0.92rem; margin-bottom: 4px; }
+.mini-card span { font-size: 0.88rem; color: var(--text-body); line-height: 1.58; }
+
+/* Callouts */
+.callout { border-radius: 14px; padding: 15px 16px; border: 1px solid var(--border); border-left: 4px solid var(--c-color, var(--accent)); background: var(--c-bg, var(--surface)); }
+.callout-title { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-color, var(--accent)); margin-bottom: 6px; }
+.callout p { margin: 0; font-size: 0.92rem; line-height: 1.66; color: var(--text); }
+.callout ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--text-body); }
+.callout-analogy   { --c-color: var(--analogy);   --c-bg: var(--analogy-bg); }
+.callout-tip       { --c-color: var(--tip);       --c-bg: var(--tip-bg); }
+.callout-important { --c-color: var(--important); --c-bg: var(--important-bg); }
+.callout-mistake   { --c-color: var(--mistake);   --c-bg: var(--mistake-bg); }
+.callout-remember  { --c-color: var(--remember);  --c-bg: var(--remember-bg); }
+.callout-revision  { --c-color: var(--revision);  --c-bg: var(--revision-bg); }
+
+/* ================= JAVA CODE CARDS (Syntax Highlighted!) ================= */
+.code-card {
+  background: #0a0e14;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.code-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.code-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
+.code-dots i { width: 8px; height: 8px; border-radius: 99px; display: block; }
+.code-dots i:nth-child(1) { background: #fb7185; }
+.code-dots i:nth-child(2) { background: #fbbf24; }
+.code-dots i:nth-child(3) { background: #34d399; }
+
+.copy-btn {
+  padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text-body); font-size: 0.7rem; font-weight: 600;
+  cursor: pointer; flex-shrink: 0;
+}
+.copy-btn:hover { background: var(--surface-hover); color: var(--text); }
+.copy-btn.copied { border-color: var(--important); color: #6ee7b7; }
+
+.code-card pre {
+  margin: 0; padding: 14px 16px;
+  font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.68;
+  color: #e6edf3; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+
+.code-output {
+  border-top: 1px solid var(--border);
+  background: rgba(52, 211, 153, 0.06);
+  padding: 10px 14px;
+  font-family: var(--font-mono); font-size: 0.78rem; color: #86efac;
+  line-height: 1.55; white-space: pre-wrap;
+}
+.code-output-lbl {
+  display: inline-block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.06em; color: #34d399; margin-right: 8px;
+}
+
+/* Syntax Token Classes */
+.tok-kw   { color: var(--syn-kw); font-weight: 600; }
+.tok-type { color: var(--syn-type); }
+.tok-str  { color: var(--syn-str); }
+.tok-num  { color: var(--syn-num); }
+.tok-cmt  { color: var(--syn-cmt); font-style: italic; }
+.tok-ann  { color: var(--syn-ann); }
+.tok-fn   { color: var(--syn-fn); }
+
+/* Q&A Accordion */
+.qa-box { border-radius: 14px; border: 1px solid rgba(251, 146, 60, 0.25); border-left: 4px solid var(--interview); background: var(--interview-bg); padding: 14px 16px; }
+.qa-header { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--interview); margin-bottom: 8px; }
+.qa-item { border-top: 1px solid rgba(251, 146, 60, 0.16); }
+.qa-item:first-of-type { border-top: none; }
+.qa-q { width: 100%; background: none; border: none; padding: 10px 0; text-align: left; font-size: 0.91rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; line-height: 1.45; }
+.qa-q .qa-toggle { color: var(--interview); font-size: 1.1rem; line-height: 1; transition: transform 0.2s ease; flex-shrink: 0; margin-top: 2px; }
+.qa-item.open .qa-toggle { transform: rotate(45deg); }
+.qa-a { display: none; padding: 0 0 12px; font-size: 0.89rem; color: var(--text-body); line-height: 1.65; }
+.qa-item.open .qa-a { display: block; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; border-radius: 13px; border: 1px solid var(--border-strong); background: var(--surface); -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 440px; }
+.data-table thead th { text-align: left; padding: 11px 13px; background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+.data-table tbody td { padding: 10px 13px; border-bottom: 1px solid var(--border); color: var(--text-body); vertical-align: top; line-height: 1.5; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.018); }
+.data-table tbody td:first-child { color: var(--text); font-weight: 600; }
+
+/* SVG Diagrams */
+.diagram-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; overflow: hidden; }
+.diagram-caption { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 10px; }
+.diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.diagram-card svg { display: block; width: 100%; height: auto; min-width: 300px; }
+
+/* Predict Output Drill Cards */
+.drill-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.drill-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.drill-title { font-size: 0.94rem; font-weight: 700; color: var(--text); }
+.drill-reveal { margin-top: 10px; display: none; border-radius: 11px; padding: 12px 14px; background: rgba(52, 211, 153, 0.08); border-left: 3px solid var(--important); font-size: 0.87rem; color: var(--text-body); }
+.drill-reveal.open { display: block; }
+.drill-reveal pre { margin: 4px 0 8px; font-family: var(--font-mono); color: #86efac; font-size: 0.82rem; white-space: pre-wrap; }
+
+/* Lesson Footer */
+.lesson-footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+.mark-done-btn { width: 100%; padding: 13px 16px; }
+.lesson-nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nav-card-btn { display: flex; flex-direction: column; gap: 3px; padding: 13px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); text-align: left; cursor: pointer; }
+.nav-card-btn.next { text-align: right; }
+.nav-card-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.nav-card-btn:disabled { opacity: 0.35; cursor: default; }
+.nav-card-dir { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.nav-card-title { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+/* QUIZ */
+.quiz-picker { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.quiz-vol-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 15px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--card-color, var(--accent)); border-radius: 14px; cursor: pointer; text-align: left;
+}
+.quiz-vol-btn:hover { background: var(--surface-2); }
+.quiz-vol-btn strong { display: block; color: var(--text); font-size: 0.94rem; }
+.quiz-vol-btn span { font-size: 0.78rem; color: var(--text-muted); }
+
+.quiz-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px; }
+.quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+.quiz-q { margin: 0 0 14px; font-size: 1.08rem; font-weight: 700; color: var(--text); line-height: 1.45; }
+.quiz-options { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.quiz-opt { width: 100%; padding: 13px 14px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); text-align: left; font-size: 0.9rem; color: var(--text); cursor: pointer; line-height: 1.45; }
+.quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+.quiz-opt.correct { border-color: var(--important); background: rgba(52, 211, 153, 0.15); color: #a7f3d0; }
+.quiz-opt.wrong { border-color: var(--mistake); background: rgba(251, 113, 133, 0.15); color: #fecdd3; }
+.quiz-opt:disabled { cursor: default; }
+.quiz-explain { margin-top: 14px; padding: 12px 14px; border-radius: 11px; background: var(--surface-2); border-left: 3px solid var(--accent); font-size: 0.87rem; color: var(--text-body); line-height: 1.55; }
+.quiz-actions { margin-top: 16px; display: flex; justify-content: space-between; gap: 10px; }
+
+/* Filter Pills & Empty State */
+.filter-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+.filter-pill { padding: 7px 13px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; cursor: pointer; }
+.filter-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.empty-state { text-align: center; padding: 44px 20px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 16px; color: var(--text-muted); }
+.empty-state strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 6px; }
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, 1fr); z-index: 45;
+}
+html[data-shade="midnight"] .bottom-nav { background: rgba(5, 7, 11, 0.94); }
+html[data-shade="warm"] .bottom-nav { background: rgba(20, 18, 16, 0.94); }
+.nav-tab { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-faint); font-size: 0.66rem; font-weight: 600; cursor: pointer; padding: 6px 2px; }
+.nav-tab.active { color: var(--accent); }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px);
+  transform: translateX(-50%); background: #1e293b; color: #f1f5f9;
+  border: 1px solid rgba(251, 146, 60, 0.4); border-radius: 99px;
+  padding: 9px 16px; font-size: 0.8rem; font-weight: 600; box-shadow: var(--shadow);
+  z-index: 90; white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+}
+.toast[hidden] { display: none; }
+
+@media (min-width: 640px) {
+  .content-area { padding: 26px 28px 96px; }
+  .vol-grid { grid-template-columns: repeat(2, 1fr); }
+  .simple-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 2rem; }
+  .lesson-title { font-size: 1.9rem; }
+}
+@media (min-width: 960px) {
+  .sidebar { position: sticky; top: 0; height: 100vh; transform: none; flex-shrink: 0; }
+  .sidebar-backdrop, #menuBtn, .mobile-only, .bottom-nav { display: none !important; }
+  .content-area { padding: 30px 36px 70px; }
+  .toast { bottom: 24px; }
+  .topbar { padding: 0 24px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-header">
+        <button class="brand-btn" id="brandHomeBtn" aria-label="Go to Home">
+          <img src="./icon.svg" alt="" class="brand-icon" width="32" height="32">
+          <div class="brand-text">
+            <span class="brand-name">JavaCraft</span>
+            <span class="brand-sub">Java Mastery Guide</span>
+          </div>
+        </button>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span class="progress-label">Learning Path</span>
+          <span class="progress-pct" id="sidebarProgressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarProgressFill"></div>
+        </div>
+        <div class="progress-meta" id="sidebarProgressMeta">0 of 0 topics done</div>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarNav"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menuBtn" aria-label="Open chapters menu">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <span class="topbar-eyebrow" id="topbarEyebrow">Java Mastery</span>
+            <span class="topbar-title" id="topbarTitle">JavaCraft</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="searchToggleBtn" aria-label="Search topics" title="Search">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button class="icon-btn" id="bookmarkPageBtn" aria-label="Bookmark this topic" title="Bookmark" hidden>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="icon-btn" id="readerPrefsBtn" aria-label="Reading settings" title="Reading settings">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>
+          </button>
+        </div>
+
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+      </header>
+
+      <!-- Reading Settings Popover -->
+      <div class="prefs-popover" id="prefsPopover" hidden role="dialog" aria-label="Reading settings">
+        <div class="prefs-row">
+          <span>Text Size</span>
+          <div class="font-controls">
+            <button class="chip-btn" id="fontDecBtn" aria-label="Decrease font size">A−</button>
+            <span class="font-size-val" id="fontSizeVal">16px</span>
+            <button class="chip-btn" id="fontIncBtn" aria-label="Increase font size">A+</button>
+          </div>
+        </div>
+        <div class="prefs-row">
+          <span>Dark Shade</span>
+          <div class="theme-pills">
+            <button class="chip-btn" data-shade="slate">Slate</button>
+            <button class="chip-btn" data-shade="midnight">Midnight</button>
+            <button class="chip-btn" data-shade="warm">Warm</button>
+          </div>
+        </div>
+        <div class="prefs-row">
+          <span>Auto-resume</span>
+          <button class="chip-btn active" id="autoResumeToggle">ON</button>
+        </div>
+        <div class="prefs-footer">
+          <button class="text-danger-btn" id="resetProgressBtn">Reset reading progress</button>
+        </div>
+      </div>
+
+      <!-- Search Modal -->
+      <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-panel">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" placeholder="Search JVM, static, override, ArrayList, lambda, try-catch…" autocomplete="off">
+            <button class="icon-btn" id="searchCloseBtn" aria-label="Close search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+      <!-- Install Banner -->
+      <div class="install-banner" id="installBanner" hidden>
+        <div class="install-banner-left">
+          <img src="./icon.svg" alt="" width="34" height="34">
+          <div>
+            <strong>Install JavaCraft on your phone</strong>
+            <span>Practice Java &amp; code offline anytime</span>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button class="btn btn-sm btn-primary" id="installAppBtn">Install</button>
+          <button class="icon-btn" id="dismissInstallBtn" aria-label="Dismiss install banner">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="content-area" id="mainContent" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Quick navigation">
+      <button class="nav-tab" data-view="home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-tab" data-view="chapters">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Path</span>
+      </button>
+      <button class="nav-tab" data-view="quiz">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.2 1-1.2 1.8"/><path d="M12 17h.01"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button class="nav-tab" data-view="labs">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Code</span>
+      </button>
+      <button class="nav-tab" data-view="saved">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* =========================================================
+   JavaCraft — Clean Dark-Mode SVG Diagrams
+   ========================================================= */
+
+window.JAVA_DIAGRAMS = {
+  stackHeap: `
+  <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stack versus Heap Memory in Java">
+    <defs>
+      <marker id="ptrArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#fb923c"/>
+      </marker>
+    </defs>
+    <!-- Stack -->
+    <rect x="22" y="16" width="230" height="186" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="137" y="38" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">STACK (LIFO · Fast)</text>
+    <text x="137" y="54" text-anchor="middle" fill="#94a3b8" font-size="9.5">Primitives &amp; references (addresses)</text>
+    <rect x="42" y="68" width="190" height="32" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="137" y="88" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">int age = 21;</text>
+    <rect x="42" y="108" width="190" height="34" rx="8" fill="#2b1e16" stroke="#fb923c"/>
+    <text x="137" y="129" text-anchor="middle" fill="#fdba74" font-size="11" font-family="monospace">Dog d1 → 0x100</text>
+    <rect x="42" y="150" width="190" height="34" rx="8" fill="#2b1e16" stroke="#fb923c"/>
+    <text x="137" y="171" text-anchor="middle" fill="#fdba74" font-size="11" font-family="monospace">Dog d2 → 0x100</text>
+
+    <!-- Arrows to Heap -->
+    <path d="M232,125 C295,125 310,118 370,118" fill="none" stroke="#fb923c" stroke-width="2" marker-end="url(#ptrArr)"/>
+    <path d="M232,167 C305,167 315,134 370,134" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ptrArr)"/>
+
+    <!-- Heap -->
+    <rect x="374" y="16" width="244" height="186" rx="14" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+    <text x="496" y="38" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">HEAP (Objects · GC managed)</text>
+    <text x="496" y="54" text-anchor="middle" fill="#94a3b8" font-size="9.5">Actual objects created with new</text>
+    <rect x="396" y="84" width="200" height="68" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+    <text x="496" y="106" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Dog Object @ 0x100</text>
+    <text x="496" y="126" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">name = "Bruno"</text>
+    <text x="496" y="143" text-anchor="middle" fill="#94a3b8" font-size="9">d1 and d2 share this object!</text>
+    <rect x="396" y="162" width="200" height="28" rx="8" fill="#1e293b" stroke="#fb7185" stroke-dasharray="4 3"/>
+    <text x="496" y="180" text-anchor="middle" fill="#fda4af" font-size="9.5">Unreferenced object → GC frees it</text>
+  </svg>`,
+
+  jdkJreJvm: `
+  <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JDK contains JRE contains JVM">
+    <!-- JDK -->
+    <rect x="34" y="16" width="572" height="188" rx="18" fill="#231914" stroke="#fb923c" stroke-width="2"/>
+    <text x="60" y="42" fill="#fb923c" font-size="14" font-weight="800">JDK (Java Development Kit)</text>
+    <text x="60" y="60" fill="#fdba74" font-size="10.5">Tools to BUILD Java apps: javac, debugger, javadoc</text>
+    <!-- JRE -->
+    <rect x="64" y="76" width="512" height="114" rx="15" fill="#102336" stroke="#38bdf8" stroke-width="2"/>
+    <text x="90" y="101" fill="#38bdf8" font-size="13.5" font-weight="800">JRE (Java Runtime Environment)</text>
+    <text x="90" y="118" fill="#7dd3fc" font-size="10.5">Libraries &amp; files to RUN Java apps (java.lang, java.util…)</text>
+    <!-- JVM -->
+    <rect x="96" y="132" width="448" height="46" rx="12" fill="#102a22" stroke="#34d399" stroke-width="2"/>
+    <text x="320" y="154" text-anchor="middle" fill="#34d399" font-size="13" font-weight="800">JVM (Java Virtual Machine)</text>
+    <text x="320" y="169" text-anchor="middle" fill="#86efac" font-size="10">Runs bytecode (.class) · Class Loader · Verifier · JIT Compiler · GC</text>
+  </svg>`,
+
+  javaFlow: `
+  <svg viewBox="0 0 640 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Write Once Run Anywhere flow">
+    <defs>
+      <marker id="jfArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24"/>
+      </marker>
+    </defs>
+    <rect x="14" y="42" width="126" height="72" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="77" y="72" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="700">Hello.java</text>
+    <text x="77" y="92" text-anchor="middle" fill="#94a3b8" font-size="9.5">Source Code</text>
+
+    <line x1="140" y1="78" x2="180" y2="78" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#jfArr)"/>
+    <text x="160" y="68" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="700">javac</text>
+
+    <rect x="184" y="42" width="142" height="72" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="255" y="72" text-anchor="middle" fill="#f5f3ff" font-size="12" font-weight="700">Hello.class</text>
+    <text x="255" y="90" text-anchor="middle" fill="#c4b5fd" font-size="9.5">Bytecode</text>
+    <text x="255" y="104" text-anchor="middle" fill="#94a3b8" font-size="8.5">(Runs on ANY OS!)</text>
+
+    <line x1="326" y1="78" x2="366" y2="78" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#jfArr)"/>
+    <text x="346" y="68" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="700">JVM</text>
+
+    <rect x="370" y="18" width="122" height="36" rx="9" fill="#0f2942" stroke="#38bdf8"/>
+    <text x="431" y="40" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">Windows JVM</text>
+    <rect x="370" y="62" width="122" height="36" rx="9" fill="#064e3b" stroke="#34d399"/>
+    <text x="431" y="84" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">Linux JVM</text>
+    <rect x="370" y="106" width="122" height="36" rx="9" fill="#2e1065" stroke="#a78bfa"/>
+    <text x="431" y="128" text-anchor="middle" fill="#ddd6fe" font-size="10.5" font-weight="700">macOS JVM</text>
+
+    <line x1="492" y1="36" x2="522" y2="66" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="492" y1="80" x2="522" y2="80" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="492" y1="124" x2="522" y2="94" stroke="#94a3b8" stroke-width="1.6"/>
+
+    <rect x="524" y="48" width="102" height="64" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="575" y="75" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="700">JIT →</text>
+    <text x="575" y="93" text-anchor="middle" fill="#e2e8f0" font-size="10">Fast Output!</text>
+  </svg>`,
+
+  diamondProblem: `
+  <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Diamond Problem in Inheritance">
+    <line x1="320" y1="54" x2="210" y2="98" stroke="#64748b" stroke-width="2"/>
+    <line x1="320" y1="54" x2="430" y2="98" stroke="#64748b" stroke-width="2"/>
+    <line x1="210" y1="136" x2="320" y2="162" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="430" y1="136" x2="320" y2="162" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <rect x="250" y="14" width="140" height="40" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="320" y="39" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">Parent A: show()</text>
+
+    <rect x="130" y="96" width="160" height="40" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="210" y="121" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="600">Class B: show()</text>
+
+    <rect x="350" y="96" width="160" height="40" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="430" y="121" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="600">Class C: show()</text>
+
+    <rect x="210" y="160" width="220" height="40" rx="10" fill="#3a161c" stroke="#fb7185" stroke-width="1.6"/>
+    <text x="320" y="185" text-anchor="middle" fill="#fecdd3" font-size="11.5" font-weight="700">Child D — Which show()?! ✗</text>
+  </svg>`,
+
+  collectionsTree: `
+  <svg viewBox="0 0 640 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Java Collections Framework Hierarchy">
+    <!-- Left tree: Collection -->
+    <line x1="215" y1="48" x2="215" y2="70" stroke="#34d399" stroke-width="2"/>
+    <line x1="215" y1="104" x2="215" y2="124" stroke="#34d399" stroke-width="2"/>
+    <line x1="78" y1="124" x2="352" y2="124" stroke="#34d399" stroke-width="2"/>
+    <line x1="78" y1="124" x2="78" y2="140" stroke="#34d399" stroke-width="2"/>
+    <line x1="215" y1="124" x2="215" y2="140" stroke="#34d399" stroke-width="2"/>
+    <line x1="352" y1="124" x2="352" y2="140" stroke="#34d399" stroke-width="2"/>
+
+    <rect x="145" y="14" width="140" height="34" rx="10" fill="#1e293b" stroke="#94a3b8"/>
+    <text x="215" y="36" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Iterable</text>
+
+    <rect x="135" y="70" width="160" height="34" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+    <text x="215" y="92" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">Collection</text>
+
+    <!-- List -->
+    <rect x="16" y="140" width="124" height="92" rx="11" fill="#0f2942" stroke="#38bdf8"/>
+    <text x="78" y="160" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">List</text>
+    <text x="78" y="175" text-anchor="middle" fill="#94a3b8" font-size="8.5">ordered · dupes OK</text>
+    <text x="78" y="195" text-anchor="middle" fill="#e2e8f0" font-size="10">ArrayList</text>
+    <text x="78" y="210" text-anchor="middle" fill="#e2e8f0" font-size="10">LinkedList</text>
+    <text x="78" y="225" text-anchor="middle" fill="#94a3b8" font-size="9.5">Vector</text>
+
+    <!-- Set -->
+    <rect x="153" y="140" width="124" height="92" rx="11" fill="#2e1065" stroke="#a78bfa"/>
+    <text x="215" y="160" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700">Set</text>
+    <text x="215" y="175" text-anchor="middle" fill="#94a3b8" font-size="8.5">NO duplicates</text>
+    <text x="215" y="195" text-anchor="middle" fill="#e2e8f0" font-size="10">HashSet</text>
+    <text x="215" y="210" text-anchor="middle" fill="#e2e8f0" font-size="10">LinkedHashSet</text>
+    <text x="215" y="225" text-anchor="middle" fill="#e2e8f0" font-size="10">TreeSet</text>
+
+    <!-- Queue -->
+    <rect x="290" y="140" width="124" height="92" rx="11" fill="#451a03" stroke="#fbbf24"/>
+    <text x="352" y="160" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">Queue</text>
+    <text x="352" y="175" text-anchor="middle" fill="#94a3b8" font-size="8.5">FIFO order</text>
+    <text x="352" y="197" text-anchor="middle" fill="#e2e8f0" font-size="10">LinkedList</text>
+    <text x="352" y="214" text-anchor="middle" fill="#e2e8f0" font-size="10">PriorityQueue</text>
+
+    <!-- Right: Separate Map -->
+    <rect x="444" y="70" width="180" height="162" rx="14" fill="#1e293b" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="534" y="96" text-anchor="middle" fill="#fb923c" font-size="12" font-weight="700">Map (Separate!)</text>
+    <text x="534" y="114" text-anchor="middle" fill="#94a3b8" font-size="9.5">Key → Value pairs</text>
+    <text x="534" y="129" text-anchor="middle" fill="#fdba74" font-size="8.5">Does NOT extend Collection</text>
+    <rect x="466" y="144" width="136" height="24" rx="6" fill="#0d1117"/>
+    <text x="534" y="160" text-anchor="middle" fill="#e2e8f0" font-size="10.5">HashMap</text>
+    <rect x="466" y="173" width="136" height="24" rx="6" fill="#0d1117"/>
+    <text x="534" y="189" text-anchor="middle" fill="#e2e8f0" font-size="10.5">LinkedHashMap</text>
+    <rect x="466" y="202" width="136" height="24" rx="6" fill="#0d1117"/>
+    <text x="534" y="218" text-anchor="middle" fill="#e2e8f0" font-size="10.5">TreeMap</text>
+  </svg>`
+};
+
+</script>
+  <script>
+window.JAVA_PARTS = window.JAVA_PARTS || [];
+
+window.JAVA_PARTS.push({
+  id: 'part1',
+  number: 1,
+  title: 'Java Foundations',
+  shortTitle: 'Basics & Methods',
+  description: 'Start from zero: paradigms, Stack vs Heap, JDK/JRE/JVM, data types, loops, Scanner I/O, methods, varargs & overloading.',
+  color: '#fb923c',
+  softColor: 'rgba(251, 146, 60, 0.13)',
+  chapters: [
+    {
+      id: 'ch1',
+      number: 1,
+      title: 'Programming Languages & Paradigms',
+      subtitle: 'How code works, OOP vs Functional, Stack vs Heap & GC',
+      sections: [
+        {
+          id: 'ch1-s1',
+          num: '1.1',
+          title: 'Languages, Paradigms & Static vs Dynamic',
+          readTime: '3 min',
+          tldr: 'Computers only understand 0s and 1s — programming languages let humans write clear logic using different styles.',
+          blocks: [
+            { type: 'p', html: '<span class="lead-label">Why do programming languages exist?</span> Computers only understand binary (<code>0</code>s and <code>1</code>s). Writing apps directly in binary is nearly impossible! Languages like Java, Python, or C act as a bridge between human thinking and machine instructions.' },
+            { type: 'h3', text: '3 Main Programming Styles (Paradigms)' },
+            { type: 'simpleGrid', cards: [
+              { title: 'Procedural (Step-by-Step)', body: 'Follows instructions top-to-bottom grouped into reusable functions (procedures). Examples: <strong>C, Pascal, BASIC</strong>.' },
+              { title: 'Functional (Pure Math Style)', body: 'Avoids changing existing data. Uses <strong>pure functions</strong> (same input → always same output, no side effects) and <strong>first-class functions</strong> (functions passed like values). Java added this in <strong>Java 8</strong> with Lambdas!' },
+              { title: 'Object-Oriented (OOP)', body: 'Organizes code into <strong>objects</strong> that bundle data (fields) + behavior (methods). <strong>Class</strong> = blueprint (no memory). <strong>Object</strong> = real thing in memory. Example: <code>Car</code> is a class; your red Civic is an object!' }
+            ]},
+            { type: 'h3', text: 'Static vs Dynamic Typed Languages' },
+            { type: 'table', headers: ['Feature', 'Static Typing (Java, C++)', 'Dynamic Typing (Python, JS)'], rows: [
+              ['When types are checked', 'At <strong>compile time</strong> (before running)', 'At <strong>runtime</strong> (while running)'],
+              ['Write variable types?', 'Yes — e.g. <code>int age = 20;</code>', 'No — guessed automatically'],
+              ['Main benefit', 'Catches type bugs early before launch!', 'Faster to type small scripts']
+            ]}
+          ]
+        },
+        {
+          id: 'ch1-s2',
+          num: '1.2',
+          title: 'Stack vs Heap Memory & Garbage Collection',
+          readTime: '3 min',
+          tldr: 'Primitives and addresses sit on the fast Stack; real objects live on the Heap until GC cleans them up.',
+          blocks: [
+            { type: 'diagram', key: 'stackHeap', caption: 'Two variables on the Stack pointing to one shared Dog object on the Heap' },
+            { type: 'simpleGrid', cards: [
+              { title: 'Stack Memory (LIFO)', body: 'Stores <strong>primitive values</strong> (like <code>int</code>) and <strong>reference variables</strong> (object addresses). Each method call gets a frame that auto-clears when the method ends!' },
+              { title: 'Heap Memory', body: 'Stores all <strong>actual objects</strong> created with <code>new</code>. Objects stay alive until NOTHING points to them anymore.' }
+            ]},
+            { type: 'p', html: '<span class="lead-label">Garbage Collection (GC):</span> Unlike C/C++, you don’t manually free object memory in Java! When an object on the Heap has <strong>zero references pointing to it</strong>, the JVM’s Garbage Collector automatically cleans it up to prevent memory leaks.' },
+            { type: 'callout', variant: 'tip', title: 'Good to Know', html: 'You can politely suggest GC with <code>System.gc();</code> — but it is only a <strong>hint</strong>. You cannot force the JVM to run it immediately.' },
+            { type: 'code', title: 'Two References, One Object', code: `class Dog {\n    String name;\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d1 = new Dog();   // d1 holds address e.g. 0x100\n        Dog d2 = d1;          // d2 copies address 0x100 — SAME dog!\n\n        d2.name = "Bruno";\n        System.out.println(d1.name);\n    }\n}`, output: 'Bruno' },
+            { type: 'callout', variant: 'revision', title: 'Quick Recap — Chapter 1', list: [
+              'Class = blueprint (no memory). Object = real copy on the Heap.',
+              'Java is statically typed (checks types at compile time).',
+              'Stack = primitives + references · Heap = actual objects.',
+              'Object becomes eligible for GC when zero references point to it.'
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'What is the primary purpose of a programming language?', options: ['To store data in databases', 'To bridge human logic and binary machine instructions', 'To design computer hardware', 'To compress files'], answer: 1, explain: 'Computers only understand 0s and 1s, so languages translate human logic into instructions machines can run.' },
+        { q: 'Which paradigm avoids data modification and relies on pure functions?', options: ['Procedural', 'Object-Oriented', 'Functional', 'Imperative'], answer: 2, explain: 'Functional programming focuses on pure functions that return the same output without side effects.' },
+        { q: 'In OOP, what is a Class?', options: ['An instance that occupies memory', 'A blueprint/template for objects', 'A method that constructs objects', 'A reserved keyword in Java'], answer: 1, explain: 'A class is a logical blueprint; objects created from it occupy Heap memory.' },
+        { q: 'When does type checking happen in a Static language like Java?', options: ['At runtime', 'During garbage collection', 'At compile time', 'During class loading'], answer: 2, explain: 'Static typing catches type mistakes at compile time before the program even runs.' },
+        { q: 'Where are object reference variables stored in Java?', options: ['Heap', 'Method Area', 'Stack', 'Code Segment'], answer: 2, explain: 'Primitives and reference variables (addresses) live on the Stack.' },
+        { q: 'Where do actual objects live in Java memory?', options: ['Stack', 'Heap', 'CPU Cache', 'ROM'], answer: 1, explain: 'Every object created with `new` lives on the Heap.' },
+        { q: 'When does an object become eligible for garbage collection?', options: ['When the program ends', 'When it has no reference variables pointing to it', 'When System.gc() is called', 'When the JVM restarts'], answer: 1, explain: 'Once no variable references an object, it is unreachable and eligible for GC.' },
+        { q: 'If `Dog d1 = new Dog(); Dog d2 = d1; d2.name = "Bruno";`, what does `d1.name` print?', options: ['null', 'Bruno', 'Compile error', '0x100'], answer: 1, explain: 'Both d1 and d2 hold the same Heap address, so they edit the exact same Dog object.' },
+        { q: 'What happens if you call `System.gc()`?', options: ['It immediately crashes the program', 'It guarantees memory is freed instantly', 'It only hints the JVM to run garbage collection', 'It deletes local variables'], answer: 2, explain: 'System.gc() is just a polite request — the JVM decides when to actually collect.' },
+        { q: 'Which order does Stack memory follow?', options: ['FIFO (First-In, First-Out)', 'LIFO (Last-In, First-Out)', 'Random order', 'Alphabetical order'], answer: 1, explain: 'Method frames push onto the Stack and pop off in LIFO order when the method returns.' }
+      ]
+    },
+    {
+      id: 'ch2',
+      number: 2,
+      title: 'Java Architecture & Execution',
+      subtitle: 'JDK, JRE, JVM, Bytecode, Class Loader & JIT',
+      sections: [
+        {
+          id: 'ch2-s1',
+          num: '2.1',
+          title: 'JDK vs JRE vs JVM & "Write Once, Run Anywhere"',
+          readTime: '3 min',
+          tldr: 'Java compiles to neutral Bytecode (.class) so the same file runs on Windows, Mac, and Linux!',
+          blocks: [
+            { type: 'diagram', key: 'jdkJreJvm', caption: 'Golden hierarchy: JDK contains JRE, and JRE contains JVM' },
+            { type: 'table', headers: ['Tool', 'Full Form', 'Simple Job'], rows: [
+              ['JVM', 'Java Virtual Machine', 'Executes <code>.class</code> bytecode on your OS (platform-specific!)'],
+              ['JRE', 'Java Runtime Environment', 'JVM + standard libraries needed to <strong>run</strong> Java apps'],
+              ['JDK', 'Java Development Kit', 'JRE + dev tools (<code>javac</code> compiler, debugger) to <strong>build</strong> apps']
+            ]},
+            { type: 'callout', variant: 'important', title: 'Why Java Is Platform-Independent', html: 'Your <strong>bytecode (<code>.class</code>)</strong> is platform-neutral, while each OS has its own <strong>JVM</strong>. So you compile once on Windows and run the exact same <code>.class</code> file on Mac or Linux!' },
+            { type: 'diagram', key: 'javaFlow', caption: 'From source file (.java) → bytecode (.class) → fast native run via JIT' },
+            { type: 'steps', items: [
+              'Run <code>javac Hello.java</code> → compiler checks syntax and creates <strong>Hello.class</strong> (bytecode).',
+              'Run <code>java Hello</code> → JVM’s <strong>Class Loader</strong> loads the file into memory.',
+              '<strong>Bytecode Verifier</strong> checks the file for security safety.',
+              'Interpreter + <strong>JIT Compiler</strong> execute your code fast!'
+            ]}
+          ]
+        },
+        {
+          id: 'ch2-s2',
+          num: '2.2',
+          title: 'Class Loader & JIT Compiler',
+          readTime: '2 min',
+          tldr: 'Class Loader brings code into memory in 3 steps; JIT turns hot loops into blazing-fast machine code.',
+          blocks: [
+            { type: 'h3', text: '3 Steps of the Class Loader' },
+            { type: 'steps', items: [
+              '<strong>Loading:</strong> Reads the <code>.class</code> file from disk into the Method Area.',
+              '<strong>Linking:</strong> Verifies bytecode security, prepares static variables, and resolves references.',
+              '<strong>Initialization:</strong> Runs static blocks and gives static variables their starting values.'
+            ]},
+            { type: 'p', html: '<span class="lead-label">JIT (Just-In-Time) Compiler:</span> Reading bytecode line by line is slow. So JIT watches which methods run most often (<strong>hotspots</strong>) and compiles them straight into native machine code — giving Java near-C++ speed while staying portable!' },
+            { type: 'code', title: 'Your First Compile & Run Cycle', code: `// Save as Hello.java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java Developer!");
+    }
+}
+
+// In terminal:
+// javac Hello.java   --> creates Hello.class (bytecode)
+// java Hello         --> runs it on the JVM`, output: 'Hello, Java Developer!' },
+            { type: 'callout', variant: 'revision', title: 'Quick Recap — Chapter 2', list: [
+              'Hierarchy: JDK ⊃ JRE ⊃ JVM.',
+              'javac creates .class bytecode (NOT .exe machine code!).',
+              'JVM is platform-specific; Java bytecode is platform-independent.',
+              'JIT compiles frequently-run "hotspot" code into fast native code.'
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Which of the following is NOT part of the JDK?', options: ['Compiler (javac)', 'JRE', 'JVM', 'Network Router'], answer: 3, explain: 'JDK includes JRE, JVM, javac, and dev tools — not network hardware.' },
+        { q: 'What file does `javac Hello.java` produce?', options: ['.java', '.exe', '.class', '.jar'], answer: 2, explain: 'The Java compiler creates platform-neutral bytecode inside a `.class` file.' },
+        { q: 'What makes Java platform-independent?', options: ['Java source code runs directly on any OS', 'Bytecode is executed by a platform-specific JVM', 'Java programs are converted to Python', 'Java only runs on Linux'], answer: 1, explain: 'Write Once, Run Anywhere works because each OS has its own JVM to run the same `.class` bytecode.' },
+        { q: 'What does JIT stand for?', options: ['Java Internal Tool', 'Just-In-Time compiler', 'Java Interpreter Tool', 'Just Interface Type'], answer: 1, explain: 'JIT compiles frequently executed bytecode ("hotspots") into fast native machine code.' },
+        { q: 'Which JVM component checks bytecode for security before running it?', options: ['Class Loader', 'JIT Compiler', 'Bytecode Verifier', 'Garbage Collector'], answer: 2, explain: 'The Bytecode Verifier makes sure the `.class` file doesn’t break memory or security rules.' },
+        { q: 'What is the correct containment hierarchy?', options: ['JVM ⊃ JRE ⊃ JDK', 'JRE ⊃ JDK ⊃ JVM', 'JDK ⊃ JRE ⊃ JVM', 'All are separate tools'], answer: 2, explain: 'JDK holds JRE + developer tools, and JRE holds JVM + runtime libraries.' },
+        { q: 'What are the 3 steps performed by the Class Loader in order?', options: ['Run, Stop, Delete', 'Loading, Linking, Initialization', 'Compiling, Saving, Printing', 'GC, Heap, Stack'], answer: 1, explain: 'The Class Loader loads `.class`, links/verifies it, then initializes static members.' },
+        { q: 'What command runs a compiled Java class file named `Hello.class`?', options: ['javac Hello.class', 'java Hello', 'run Hello.java', 'jvm Hello.exe'], answer: 1, explain: 'Use `java ClassName` (without `.class`) to launch the JVM.' },
+        { q: 'Is the JVM itself platform-independent or platform-specific?', options: ['Platform-specific (separate builds for Windows/Mac/Linux)', 'Platform-independent', 'Runs only in Chrome', 'Only written in HTML'], answer: 0, explain: 'Each OS needs its own JVM build so your Java bytecode can stay universal!' }
+      ]
+    },
+    {
+      id: 'ch3',
+      number: 3,
+      title: 'Java Basics — I/O, Data Types & Loops',
+      subtitle: 'main(), Scanner, 8 primitives, casting & prime number code',
+      sections: [
+        {
+          id: 'ch3-s1',
+          num: '3.1',
+          title: 'Inside main() & User Input (Scanner)',
+          readTime: '3 min',
+          tldr: 'Understand every single word of `public static void main(String[] args)` and read user input easily.',
+          blocks: [
+            { type: 'table', headers: ['Keyword', 'Simple Meaning'], rows: [
+              ['<code>public</code>', 'Accessible from anywhere (so the JVM can launch it)'],
+              ['<code>static</code>', 'No object needed — JVM calls it directly on the class'],
+              ['<code>void</code>', 'Returns nothing back'],
+              ['<code>main</code>', 'The exact starting door name the JVM looks for'],
+              ['<code>String[] args</code>', 'Command-line inputs passed as text words']
+            ]},
+            { type: 'code', title: 'Output & Reading Input with Scanner', code: `import java.util.Scanner;
+
+public class InputDemo {
+    public static void main(String[] args) {
+        System.out.println("Hello");  // prints + new line
+        System.out.print("Hi ");      // prints on same line
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter age: ");
+        int age = sc.nextInt();
+        sc.nextLine(); // clear leftover newline!
+
+        System.out.print("Enter full name: ");
+        String name = sc.nextLine();  // reads whole line
+        System.out.println(name + " is " + age);
+    }
+}`, output: 'Hello\nHi Enter age: 20\nEnter full name: Aarav Sharma\nAarav Sharma is 20' },
+            { type: 'callout', variant: 'mistake', title: 'Beginner Trap — next() vs nextLine()', html: '<code>sc.next()</code> stops at the first space (one word only). Use <code>sc.nextLine()</code> for full sentences/names! Also call an extra <code>sc.nextLine()</code> after <code>nextInt()</code> to eat the Enter key.' }
+          ]
+        },
+        {
+          id: 'ch3-s2',
+          num: '3.2',
+          title: '8 Primitives, Typecasting & Prime Number Program',
+          readTime: '4 min',
+          tldr: 'The 8 built-in types, automatic widening vs manual narrowing, and a classic loop example.',
+          blocks: [
+            { type: 'table', headers: ['Type', 'Size', 'Default Value (field)', 'Example'], rows: [
+              ['<code>byte</code>', '1 byte (−128 to 127)', '<code>0</code>', '<code>byte b = 12;</code>'],
+              ['<code>short</code>', '2 bytes', '<code>0</code>', '<code>short s = 500;</code>'],
+              ['<code>int</code>', '4 bytes (default whole)', '<code>0</code>', '<code>int n = 42;</code>'],
+              ['<code>long</code>', '8 bytes (add L)', '<code>0L</code>', '<code>long big = 100L;</code>'],
+              ['<code>float</code>', '4 bytes (add f)', '<code>0.0f</code>', '<code>float pi = 3.14f;</code>'],
+              ['<code>double</code>', '8 bytes (default decimal)', '<code>0.0</code>', '<code>double d = 9.99;</code>'],
+              ['<code>char</code>', '2 bytes (Unicode)', '<code>\'\\u0000\'</code>', '<code>char g = \'A\';</code>'],
+              ['<code>boolean</code>', '1 bit logical', '<code>false</code>', '<code>boolean ok = true;</code>']
+            ]},
+            { type: 'code', title: 'Widening vs Narrowing Typecasting', code: `// Widening (implicit / automatic — safe!)
+int i = 100;
+long l = i;         // int -> long -> float -> double
+
+// Narrowing (explicit / manual — may lose data!)
+double d = 9.99;
+int x = (int) d;    // x becomes 9 (decimal chopped off!)
+System.out.println("l=" + l + ", x=" + x);`, output: 'l=100, x=9' },
+            { type: 'callout', variant: 'remember', title: 'Automatic Type Promotion', html: 'Inside math expressions, <code>byte</code> and <code>short</code> automatically upgrade to <code>int</code> before calculating! And if any value is <code>long</code>, <code>float</code>, or <code>double</code>, the whole expression upgrades to the largest type.' },
+            { type: 'code', title: 'Classic Coding Program — Is Number Prime?', code: `public class PrimeCheck {
+    public static boolean isPrime(int n) {
+        if (n <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("7 prime? " + isPrime(7));
+        System.out.println("12 prime? " + isPrime(12));
+    }
+}`, output: '7 prime? true\n12 prime? false' }
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Why is `main()` declared `static` in Java?', options: ['To make it run faster', 'So JVM can call it without creating an object', 'To prevent inheritance', 'All methods must be static'], answer: 1, explain: 'When a program starts, zero objects exist yet — so JVM invokes `ClassName.main()` directly.' },
+        { q: 'Which Scanner method reads an ENTIRE line of text (including spaces)?', options: ['next()', 'nextInt()', 'nextLine()', 'readLine()'], answer: 2, explain: 'next() stops at the first space, while nextLine() reads until the Enter key.' },
+        { q: 'What is the default value of an `int` instance variable in Java?', options: ['null', 'undefined', '0', '1'], answer: 2, explain: 'Numeric fields default to 0 (booleans default to false, object references to null).' },
+        { q: 'Which primitive type stores a single Unicode character?', options: ['String', 'char', 'byte', 'short'], answer: 1, explain: 'String is a class (object), NOT a primitive! `char` (2 bytes) stores a single character like \'A\'.' },
+        { q: 'What is widening type conversion?', options: ['Casting double to int', 'Converting a larger type to a smaller one', 'Converting a smaller type to a larger one automatically', 'Manually casting types'], answer: 2, explain: 'Widening (e.g., int → long → double) happens automatically with zero data loss.' },
+        { q: 'What does `(int) 9.99` evaluate to in Java?', options: ['10', '9', '9.9', 'Compile error'], answer: 1, explain: 'Explicit narrowing truncates (cuts off) everything after the decimal point.' },
+        { q: 'Which suffix is required for a float literal like 3.14?', options: ['d', 'f', 'L', 'c'], answer: 1, explain: 'Java treats decimals as `double` by default, so write `3.14f` for a `float`.' },
+        { q: 'In arithmetic expressions, Java automatically promotes `byte` and `short` to:', options: ['boolean', 'char', 'int', 'String'], answer: 2, explain: 'Automatic type promotion upgrades smaller whole numbers to `int` before math runs.' },
+        { q: 'In `isPrime(int n)`, why do we only loop up to `Math.sqrt(n)`?', options: ['For fun', 'Any factor larger than √n pairs with a smaller factor already checked', 'Java loops stop at √n', 'sqrt makes n even'], answer: 1, explain: 'Checking up to √n cuts loop work massively while remaining 100% mathematically accurate.' },
+        { q: 'How many bytes does a Java `long` occupy?', options: ['2 bytes', '4 bytes', '8 bytes', '16 bytes'], answer: 2, explain: 'byte=1, short=2, int=4, long=8, float=4, double=8, char=2.' }
+      ]
+    },
+    {
+      id: 'ch4',
+      number: 4,
+      title: 'Functions & Methods in Java',
+      subtitle: 'Reusable code, pass-by-value, shadowing, varargs & overloading',
+      sections: [
+        {
+          id: 'ch4-s1',
+          num: '4.1',
+          title: 'Method Syntax & Pass-by-Value (Important!)',
+          readTime: '3 min',
+          tldr: 'Java is ALWAYS pass-by-value — primitives send a copy of the number; objects send a copy of the address.',
+          blocks: [
+            { type: 'p', html: 'A <strong>method</strong> is a named block of code that does one clear job so you can reuse it instead of copy-pasting!' },
+            { type: 'code', title: 'Method Syntax & Simple Example', code: `public class MathUtils {
+    // accessModifier returnType name(parameters)
+    public static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int result = add(12, 8);
+        System.out.println("Sum = " + result);
+    }
+}`, output: 'Sum = 20' },
+            { type: 'callout', variant: 'important', title: 'Is Java Pass-by-Value or Pass-by-Reference?', html: 'Java is <strong>100% Pass-by-Value!</strong><br>• <strong>Primitives:</strong> sends a copy of the value → changing it inside the method does NOT change the original.<br>• <strong>Objects:</strong> sends a copy of the reference (address) → you CAN modify the object’s fields, but reassigning the parameter won’t change the caller’s variable!' },
+            { type: 'code', title: 'Pass-by-Value Proof', code: `class Box { int size = 10; }
+
+public class PassDemo {
+    static void changeNum(int x) { x = 99; }
+    static void changeBox(Box b) { b.size = 50; }
+
+    public static void main(String[] args) {
+        int num = 10;
+        changeNum(num);
+        System.out.println("num = " + num);  // still 10!
+
+        Box myBox = new Box();
+        changeBox(myBox);
+        System.out.println("box = " + myBox.size); // changed to 50!
+    }
+}`, output: 'num = 10\nbox = 50' }
+          ]
+        },
+        {
+          id: 'ch4-s2',
+          num: '4.2',
+          title: 'Shadowing, Varargs & Method Overloading',
+          readTime: '3 min',
+          tldr: 'Accept any number of arguments with `...` and reuse method names cleanly with different parameter lists.',
+          blocks: [
+            { type: 'p', html: '<span class="lead-label">Variable Shadowing:</span> When a local variable inside a block/method uses the <strong>same name</strong> as an outer/class variable, the inner one hides ("shadows") the outer one inside that block.' },
+            { type: 'code', title: 'Varargs (Variable Arguments) — Accepts Any Count!', code: `public class VarargsDemo {
+    // Varargs MUST be the last parameter!
+    public static int sum(int... nums) {
+        int total = 0;
+        for (int n : nums) {
+            total += n;
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum(1, 2, 3));
+        System.out.println(sum(10, 20));
+        System.out.println(sum()); // even 0 arguments works!
+    }
+}`, output: '6\n30\n0' },
+            { type: 'code', title: 'Method Overloading (Compile-Time Polymorphism)', code: `public class OverloadDemo {
+    static int add(int a, int b) { return a + b; }
+    static double add(double a, double b) { return a + b; }
+    static String add(String a, String b) { return a + b; }
+
+    public static void main(String[] args) {
+        System.out.println(add(2, 3));
+        System.out.println(add(2.5, 1.5));
+        System.out.println(add("Hi ", "Java"));
+    }
+}`, output: '5\n4.0\nHi Java' },
+            { type: 'callout', variant: 'revision', title: 'Quick Recap — Chapter 4', list: [
+              'void means the method returns nothing.',
+              'Java is strictly pass-by-value (even for objects — it copies the reference).',
+              'Varargs (`Type... name`) works like an array and MUST be the last parameter.',
+              'Overloading = same name, DIFFERENT parameters (resolved at compile time).'
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'What does a `void` return type mean?', options: ['The method returns an integer', 'The method returns nothing', 'The method is private', 'The method is abstract'], answer: 1, explain: '`void` tells Java the method performs an action and returns no value.' },
+        { q: 'Java is strictly:', options: ['Pass-by-reference', 'Pass-by-pointer', 'Pass-by-value', 'Pass-by-object'], answer: 2, explain: 'Java always passes a copy — either a copy of the primitive value or a copy of the object’s reference address.' },
+        { q: 'What do Varargs (`int... nums`) allow?', options: ['Varying variable names', 'A method to accept a variable number of arguments', 'Dynamic return types', 'Multiple inheritance'], answer: 1, explain: 'Varargs treat any number of passed values as an array inside the method.' },
+        { q: 'Method overloading is resolved at:', options: ['Runtime', 'Garbage collection time', 'Link time', 'Compile time'], answer: 3, explain: 'Overloading is static/compile-time polymorphism — Java picks the match by argument types while compiling.' },
+        { q: 'Where MUST a varargs parameter appear in a method signature?', options: ['First parameter', 'Middle parameter', 'Last parameter', 'Anywhere'], answer: 2, explain: 'Only one varargs parameter is allowed, and it must be last so Java knows where the list ends.' },
+        { q: 'What happens in variable shadowing?', options: ['The program stops compiling', 'An inner variable with the same name hides the outer variable', 'Both variables get deleted', 'A variable becomes static'], answer: 1, explain: 'Inside the inner block, the local name takes priority over the outer one.' },
+        { q: 'Can you pass 0 arguments to `sum(int... nums)`?', options: ['No, compile error', 'Yes, nums becomes an empty array', 'Only if static', 'Only inside constructors'], answer: 1, explain: 'Varargs accept 0, 1, or many arguments.' },
+        { q: 'To overload a method cleanly, what MUST be different?', options: ['Return type only', 'Parameter list (count, type, or order)', 'Method name', 'Variable names inside the body'], answer: 1, explain: 'Changing only the return type is NOT valid overloading — parameters must differ.' },
+        { q: 'Inside a method, if you mutate `b.size = 50` on a passed object `Box b`, does the caller see 50?', options: ['Yes — both references point to the same Heap object', 'No — it stays 10', 'It becomes null', 'Compile error'], answer: 0, explain: 'Because the copied reference still points to the same object, field updates are visible outside!' }
+      ]
+    }
+  ]
+});
+
+</script>
+  <script>
+window.JAVA_PARTS = window.JAVA_PARTS || [];
+
+window.JAVA_PARTS.push({
+  id: 'part2',
+  number: 2,
+  title: 'Core OOP Mastery',
+  shortTitle: 'Classes, Static & OOP',
+  description: 'Master classes, constructors, this, wrappers, final, packages, static, Singleton, Inheritance, Polymorphism, Encapsulation & Abstraction.',
+  color: '#38bdf8',
+  softColor: 'rgba(56, 189, 248, 0.13)',
+  chapters: [
+    {
+      id: 'ch5',
+      number: 5,
+      title: 'Classes, Objects & Constructors',
+      subtitle: 'Blueprints, new, constructor overloading, this, wrappers & final',
+      sections: [
+        {
+          id: 'ch5-s1',
+          num: '5.1',
+          title: 'Classes, Objects, `new` & Constructors',
+          readTime: '3 min',
+          tldr: '`new` allocates memory on the Heap and runs a constructor to set up your object automatically.',
+          blocks: [
+            { type: 'p', html: '<span class="lead-label">Class vs Object:</span> A <strong>class</strong> is a template (logical — zero Heap memory). An <strong>object</strong> is a real instance taking Heap memory. The <code>new</code> keyword allocates Heap memory at runtime and returns the object’s address to your Stack variable.' },
+            { type: 'callout', variant: 'remember', title: '4 Rules of a Constructor', list: [
+              'Same exact name as the class.',
+              '<strong>NO return type</strong> (not even <code>void</code>!).',
+              'Runs automatically whenever you use <code>new</code>.',
+              'If you write none, Java gives you a default no-arg constructor free.'
+            ]},
+            { type: 'code', title: 'Constructor Overloading & `this` Keyword', code: `class Dog {
+    String name;
+    int age;
+
+    // Default constructor
+    Dog() {
+        this("Unknown", 0); // calls the 2-arg constructor!
+    }
+
+    // One-parameter constructor
+    Dog(String name) {
+        this(name, 1);
+    }
+
+    // Two-parameter constructor
+    Dog(String name, int age) {
+        this.name = name;   // this.name = field, name = parameter
+        this.age = age;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog a = new Dog();
+        Dog b = new Dog("Rocky");
+        Dog c = new Dog("Bruno", 3);
+        System.out.println(a.name + " | " + b.name + " | " + c.name + " (" + c.age + ")");
+    }
+}`, output: 'Unknown | Rocky | Bruno (3)' }
+          ]
+        },
+        {
+          id: 'ch5-s2',
+          num: '5.2',
+          title: 'Wrapper Classes & the `final` Keyword',
+          readTime: '2 min',
+          tldr: 'Wrappers turn primitives into objects for Collections; `final` locks variables, methods, or classes.',
+          blocks: [
+            { type: 'p', html: 'Java Collections (like <code>ArrayList</code>) only hold <strong>objects</strong>, not raw primitives. <strong>Wrapper classes</strong> wrap primitives inside objects!' },
+            { type: 'table', headers: ['Primitive', 'Wrapper Class', 'Conversion Demo'], rows: [
+              ['<code>int</code>', '<code>Integer</code>', '<code>Integer x = 5;</code> (autoboxing)'],
+              ['<code>double</code>', '<code>Double</code>', '<code>double d = Double.valueOf(3.5);</code>'],
+              ['<code>char</code>', '<code>Character</code>', '<code>Character c = \'A\';</code>'],
+              ['<code>boolean</code>', '<code>Boolean</code>', '<code>boolean b = Boolean.TRUE;</code> (unboxing)']
+            ]},
+            { type: 'callout', variant: 'tip', title: 'Autoboxing vs Unboxing', html: '<strong>Autoboxing:</strong> primitive → wrapper (<code>int → Integer</code>) automatically.<br><strong>Unboxing:</strong> wrapper → primitive (<code>Integer → int</code>) automatically.' },
+            { type: 'h3', text: '3 Uses of the `final` Keyword' },
+            { type: 'simpleGrid', cards: [
+              { title: 'final variable', body: 'Value becomes a <strong>constant</strong> — cannot be changed once set! e.g. <code>final double PI = 3.14159;</code>' },
+              { title: 'final method', body: 'Cannot be <strong>overridden</strong> by any child subclass.' },
+              { title: 'final class', body: 'Cannot be <strong>extended</strong> (inherited). Examples: <code>String</code> and <code>Integer</code> are both <code>final</code>!' }
+            ]},
+            { type: 'code', title: 'Autoboxing + final Example', code: `import java.util.ArrayList;
+
+public class WrapperDemo {
+    public static void main(String[] args) {
+        final int MAX = 100;
+        ArrayList<Integer> nums = new ArrayList<>();
+        nums.add(42);            // autoboxing: int -> Integer
+        int first = nums.get(0); // unboxing: Integer -> int
+        System.out.println(first + " / " + MAX);
+    }
+}`, output: '42 / 100' }
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'What keyword allocates memory on the Heap for a new object?', options: ['malloc', 'alloc', 'new', 'create'], answer: 2, explain: '`new` creates the object on the Heap and returns its reference address.' },
+        { q: 'Which statement about constructors is FALSE?', options: ['They have no return type', 'They have the same name as the class', 'They can be inherited by subclasses', 'They are called with the new keyword'], answer: 2, explain: 'Constructors are NOT inherited — child classes call them with `super(...)` instead.' },
+        { q: 'What does `this` refer to inside a constructor?', options: ['The parent class', 'The current object', 'The JVM', 'The static context'], answer: 1, explain: '`this` points to the current object being built, distinguishing fields from parameters.' },
+        { q: 'Autoboxing converts:', options: ['Object to primitive', 'Primitive to wrapper class', 'String to int', 'float to double'], answer: 1, explain: 'Autoboxing automatically wraps primitives like `int` into `Integer` objects.' },
+        { q: 'A `final` class in Java:', options: ['Cannot have methods', 'Cannot be instantiated', 'Cannot be extended', 'Cannot be imported'], answer: 2, explain: 'Marking a class `final` (like `String`) stops any class from inheriting from it.' },
+        { q: 'What happens if you add a `void` return type to a constructor?', options: ['It works normally', 'It becomes a regular method, NOT a constructor', 'It becomes static', 'It runs twice'], answer: 1, explain: 'Constructors must have ZERO return type — adding `void` turns it into an ordinary method.' },
+        { q: 'Why do we need Wrapper classes like `Integer`?', options: ['Because int is slow', 'Because Collections like ArrayList only accept objects, not primitives', 'Because Java has no numbers', 'For Wi-Fi'], answer: 1, explain: 'Generics and Collections require object types like `ArrayList<Integer>`.' },
+        { q: 'What does `this(args)` do inside a constructor?', options: ['Calls another constructor in the same class', 'Calls the parent class', 'Deletes the object', 'Stops the loop'], answer: 0, explain: 'Constructor chaining with `this(...)` avoids repeating setup code across overloaded constructors.' },
+        { q: 'Which of these built-in Java classes is `final`?', options: ['Object', 'String', 'ArrayList', 'Exception'], answer: 1, explain: '`String` and `Integer` are `final` so nobody can subclass them and break their safety/immutability.' }
+      ]
+    },
+    {
+      id: 'ch6',
+      number: 6,
+      title: 'Packages, Static & Singleton',
+      subtitle: 'Organizing classes, shared static members, inner classes & Singleton',
+      sections: [
+        {
+          id: 'ch6-s1',
+          num: '6.1',
+          title: 'Packages & the `static` Keyword',
+          readTime: '3 min',
+          tldr: 'Packages work like folders; `static` means "belongs to the whole class, shared by every object."',
+          blocks: [
+            { type: 'p', html: '<span class="lead-label">Packages:</span> Folders/namespaces that group related classes and prevent name clashes. Put <code>package com.myapp.utils;</code> on line 1, then import with <code>import com.myapp.utils.MathHelper;</code> (or <code>.*</code> for all).' },
+            { type: 'p', html: '<span class="lead-label">`static` Keyword:</span> Belongs to the <strong>class itself</strong>, NOT a single object!<br>• <strong>Static variable:</strong> ONE shared copy across all instances.<br>• <strong>Static method:</strong> Callable via <code>ClassName.method()</code> with no object — and cannot directly access non-static fields!' },
+            { type: 'code', title: 'Shared static Counter Example', code: `class Counter {
+    static int count = 0; // ONE copy shared by all objects!
+
+    Counter() {
+        count++;
+    }
+
+    static void showCount() {
+        System.out.println("Objects created: " + count);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Counter();
+        new Counter();
+        new Counter();
+        Counter.showCount(); // no object needed!
+    }
+}`, output: 'Objects created: 3' }
+          ]
+        },
+        {
+          id: 'ch6-s2',
+          num: '6.2',
+          title: 'Singleton Pattern & Inner Classes',
+          readTime: '3 min',
+          tldr: 'Ensure only ONE instance exists app-wide (great for DB managers & loggers) and nest helper classes cleanly.',
+          blocks: [
+            { type: 'p', html: 'The <strong>Singleton Pattern</strong> guarantees a class only ever creates <strong>one single object</strong> across your entire app (like a database connection manager, logger, or config reader). Trick: make the constructor <code>private</code>!' },
+            { type: 'code', title: 'Classic Singleton Pattern in Java', code: `class AppConfig {
+    private static AppConfig instance;
+
+    private AppConfig() {} // private stops "new AppConfig()" outside!
+
+    public static AppConfig getInstance() {
+        if (instance == null) {
+            instance = new AppConfig();
+        }
+        return instance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        AppConfig c1 = AppConfig.getInstance();
+        AppConfig c2 = AppConfig.getInstance();
+        System.out.println("Same object? " + (c1 == c2));
+    }
+}`, output: 'Same object? true' },
+            { type: 'h3', text: '4 Types of Inner Classes' },
+            { type: 'simpleGrid', cards: [
+              { title: 'Non-static Inner Class', body: 'Lives inside an outer class and needs an outer object. Can read outer fields.' },
+              { title: 'Static Nested Class', body: 'Marked <code>static</code> — belongs to the outer class itself (no outer instance needed).' },
+              { title: 'Local Class', body: 'Defined right inside a single method.' },
+              { title: 'Anonymous Class', body: 'A nameless one-off class created & instantiated in one shot (now often replaced by Lambdas!).' }
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'A `static` variable in Java is shared across:', options: ['All methods in a class', 'All instances of a class', 'All classes in a package', 'All threads only'], answer: 1, explain: 'Only one copy of a static variable exists in memory, shared by every object of that class.' },
+        { q: 'Which design pattern ensures ONLY ONE instance of a class exists?', options: ['Factory', 'Observer', 'Singleton', 'Strategy'], answer: 2, explain: 'Singleton uses a private constructor and a static `getInstance()` method.' },
+        { q: 'Why do we make a Singleton’s constructor `private`?', options: ['To speed up loops', 'To prevent outside code from calling `new` and creating extra objects', 'To allow inheritance', 'Because Java forces it'], answer: 1, explain: 'A private constructor forces everyone to go through `getInstance()`.' },
+        { q: 'Can a `static` method directly read a non-static (instance) variable?', options: ['Yes, always', 'No — it has no current object (`this`)', 'Only if public', 'Only inside loops'], answer: 1, explain: 'Static methods belong to the class and run without an object, so they need an object reference to access instance fields.' },
+        { q: 'Where must a `package` declaration appear in a `.java` file?', options: ['At the bottom', 'Inside main()', 'As the very first non-comment statement', 'After imports'], answer: 2, explain: 'Java requires `package ...;` before any `import` or class declaration.' },
+        { q: 'Which inner class type does NOT need an instance of the outer class?', options: ['Non-static inner class', 'Static nested class', 'Local class', 'Anonymous class'], answer: 1, explain: 'A static nested class belongs to the outer class itself, not an outer object.' },
+        { q: 'What is a real-world use of the Singleton pattern?', options: ['Storing every student’s marks', 'Logger, config reader, or database connection manager', 'Looping an array', 'Printing asterisks'], answer: 1, explain: 'Shared app-wide services benefit from having one central instance.' },
+        { q: 'What does `import com.myapp.utils.*;` do?', options: ['Deletes the folder', 'Imports all public classes directly inside that package', 'Compiles C++ code', 'Creates a Singleton'], answer: 1, explain: 'The wildcard `*` imports all classes in that specific package.' }
+      ]
+    },
+    {
+      id: 'ch7',
+      number: 7,
+      title: 'The 4 Pillars of OOP',
+      subtitle: 'Inheritance, Polymorphism, Encapsulation & Abstraction',
+      sections: [
+        {
+          id: 'ch7-s1',
+          num: '7.1',
+          title: 'Inheritance & the `super` Keyword',
+          readTime: '3 min',
+          tldr: 'Child classes reuse parent code with `extends` and talk to the parent via `super`.',
+          blocks: [
+            { type: 'p', html: '<strong>Inheritance</strong> lets a child class reuse fields & methods from a parent using <code>extends</code>. Java supports <strong>Single</strong> (B extends A), <strong>Hierarchical</strong> (many children from 1 parent), and <strong>Hybrid</strong> (using interfaces). <em>No multiple inheritance with classes</em> (avoids the Diamond Problem!).' },
+            { type: 'callout', variant: 'remember', title: '3 Uses of `super` (Parent Class)', list: [
+              '<code>super.method()</code> — call parent’s overridden method.',
+              '<code>super(args)</code> — call parent’s constructor (must be line 1!).',
+              '<code>super.field</code> — read parent’s hidden field.'
+            ]},
+            { type: 'code', title: 'Inheritance + super + @Override', code: `class Animal {
+    String name;
+    Animal(String name) { this.name = name; }
+
+    void sound() {
+        System.out.println(name + " makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    Dog(String name) {
+        super(name); // calls Animal's constructor
+    }
+
+    @Override
+    void sound() {
+        super.sound(); // optionally call parent too
+        System.out.println(name + " says Bark!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog("Bruno"); // upcasting!
+        a.sound();                   // runtime picks Dog's version
+    }
+}`, output: 'Bruno makes a sound\nBruno says Bark!' }
+          ]
+        },
+        {
+          id: 'ch7-s2',
+          num: '7.2',
+          title: 'Polymorphism, Encapsulation & Abstraction',
+          readTime: '3 min',
+          tldr: 'Overloading vs Overriding, protecting data with private + getters/setters, and hiding messy details.',
+          blocks: [
+            { type: 'table', headers: ['Feature', 'Overloading (Compile-time)', 'Overriding (Runtime)'], rows: [
+              ['Where?', 'Same class', 'Parent & child class'],
+              ['Parameters', 'MUST be different', 'MUST match exactly'],
+              ['When decided?', 'At compile time', 'At runtime (dynamic dispatch)'],
+              ['Can override?', '—', 'NO if <code>final</code>, <code>static</code>, or <code>private</code>!']
+            ]},
+            { type: 'callout', variant: 'analogy', title: 'Encapsulation vs Abstraction (TV Remote!)', html: '<strong>Abstraction</strong> = hiding messy internal details and showing only useful buttons (<em>what</em> it does — pressing Volume Up without knowing circuits).<br><strong>Encapsulation</strong> = locking the data inside a protective plastic casing (<em>how</em> data is protected — <code>private</code> fields + <code>public</code> getters/setters).' },
+            { type: 'code', title: 'Encapsulation in Action — Safe Bank Account', code: `class Account {
+    private double balance; // hidden! nobody can set -999 directly
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Account acc = new Account();
+        acc.deposit(500);
+        acc.deposit(-100); // safely ignored!
+        System.out.println("Balance: " + acc.getBalance());
+    }
+}`, output: 'Balance: 500.0' }
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Which of the following methods CANNOT be overridden in Java?', options: ['public method', 'protected method', 'static method', 'abstract method'], answer: 2, explain: 'Methods marked `static`, `final`, or `private` cannot be overridden by subclasses.' },
+        { q: 'What is Runtime (Dynamic) Polymorphism in Java?', options: ['Method Overloading', 'Method Overriding', 'Using varargs', 'Typecasting'], answer: 1, explain: 'In overriding, the JVM picks the child’s version at runtime based on the real object on the Heap.' },
+        { q: 'In `Animal a = new Dog(); a.sound();`, which `sound()` runs if Dog overrides it?', options: ['Animal’s version', 'Dog’s version', 'Both automatically', 'Compile error'], answer: 1, explain: 'Dynamic method dispatch picks the method matching the real Heap object (`Dog`).' },
+        { q: 'What keyword lets a child class call its parent’s constructor or hidden field?', options: ['this', 'parent', 'super', 'base'], answer: 2, explain: '`super(args)` calls the parent constructor (must be the first line of the child constructor).' },
+        { q: 'Which OOP pillar bundles data + methods and hides fields with `private` + getters/setters?', options: ['Encapsulation', 'Inheritance', 'Polymorphism', 'Recursion'], answer: 0, explain: 'Encapsulation protects internal state by controlling access through public methods.' },
+        { q: 'Why doesn’t Java allow one class to extend TWO parent classes?', options: ['Too slow', 'To avoid the Diamond Problem ambiguity', 'No `extends` keyword', 'Classes have no methods'], answer: 1, explain: 'Multiple class inheritance creates ambiguity if both parents define the same method.' },
+        { q: 'In the TV remote analogy, what does the protective plastic casing represent?', options: ['Abstraction', 'Encapsulation', 'Overloading', 'Garbage Collection'], answer: 1, explain: 'The casing protects internal circuits (Encapsulation); simple buttons hide complexity (Abstraction).' },
+        { q: 'Which keyword is used for class inheritance in Java?', options: ['implements', 'inherits', 'extends', 'uses'], answer: 2, explain: 'Classes inherit from classes using `extends` (and implement interfaces using `implements`).' },
+        { q: 'What annotation tells the compiler "double-check I really overrode a parent method"?', options: ['@Overload', '@Override', '@Parent', '@Static'], answer: 1, explain: '@Override catches typos in method names or parameter lists at compile time!' }
+      ]
+    }
+  ]
+});
+
+</script>
+  <script>
+window.JAVA_PARTS = window.JAVA_PARTS || [];
+
+window.JAVA_PARTS.push({
+  id: 'part3',
+  number: 3,
+  title: 'OOP Deep Dive',
+  shortTitle: 'Access, Object & Interfaces',
+  description: 'Access modifiers, built-in packages, Object class (equals/hashCode), instanceof, abstract classes, interfaces, Diamond Problem & annotations.',
+  color: '#a78bfa',
+  softColor: 'rgba(167, 139, 250, 0.13)',
+  chapters: [
+    {
+      id: 'ch8',
+      number: 8,
+      title: 'Access Control, Packages & Object Class',
+      subtitle: 'private/default/protected/public, java.lang, == vs .equals() & hashCode()',
+      sections: [
+        {
+          id: 'ch8-s1',
+          num: '8.1',
+          title: 'The 4 Access Modifiers & Built-in Packages',
+          readTime: '3 min',
+          tldr: 'Control who can see your fields and methods — from strictest (`private`) to widest (`public`).',
+          blocks: [
+            { type: 'table', headers: ['Modifier', 'Same Class', 'Same Package', 'Subclass (other pkg)', 'Anywhere'], rows: [
+              ['<code>private</code>', '✅', '❌', '❌', '❌'],
+              ['<code>default</code> (none)', '✅', '✅', '❌', '❌'],
+              ['<code>protected</code>', '✅', '✅', '✅', '❌'],
+              ['<code>public</code>', '✅', '✅', '✅', '✅']
+            ]},
+            { type: 'h3', text: 'Important Built-in Java Packages' },
+            { type: 'table', headers: ['Package', 'What’s Inside'], rows: [
+              ['<code>java.lang</code>', '<strong>Auto-imported!</strong> String, Object, Math, Integer, System, Thread'],
+              ['<code>java.util</code>', 'Collections (ArrayList, HashMap), Scanner, Date'],
+              ['<code>java.io</code>', 'File, InputStream, OutputStream, BufferedReader'],
+              ['<code>java.net</code>', 'Networking (Socket, URL)'],
+              ['<code>java.awt / javax.swing</code>', 'Desktop GUI windows & buttons']
+            ]}
+          ]
+        },
+        {
+          id: 'ch8-s2',
+          num: '8.2',
+          title: 'Object Class, `==` vs `.equals()`, `hashCode()` & `instanceof`',
+          readTime: '4 min',
+          tldr: 'Every class inherits from `java.lang.Object`. Learn the #1 Java interview contract: `equals()` + `hashCode()`!',
+          blocks: [
+            { type: 'p', html: 'Every class in Java automatically extends <strong><code>java.lang.Object</code></strong> — the root parent of all classes! Key inherited methods: <code>toString()</code>, <code>equals(Object o)</code>, <code>hashCode()</code>, <code>getClass()</code>, and <code>clone()</code>.' },
+            { type: 'code', title: '== vs .equals() & instanceof Demo', code: `class Animal {}
+class Dog extends Animal {}
+
+public class ObjectDemo {
+    public static void main(String[] args) {
+        String a = new String("Hello");
+        String b = new String("Hello");
+
+        System.out.println(a == b);       // false (different Heap objects!)
+        System.out.println(a.equals(b));  // true  (same text content!)
+
+        Animal pet = new Dog();
+        System.out.println(pet instanceof Dog);    // true
+        System.out.println(pet instanceof Animal); // true
+    }
+}`, output: 'false\ntrue\ntrue\ntrue' },
+            { type: 'callout', variant: 'important', title: 'The Golden hashCode() + equals() Contract', html: '<code>hashCode()</code> returns a bucket number used by <code>HashMap</code> and <code>HashSet</code>.<br><strong>Rule:</strong> If two objects are equal according to <code>equals()</code>, they <strong>MUST</strong> return the same <code>hashCode()</code>! Never override one without the other.' },
+            { type: 'code', title: 'Proper equals() & hashCode() Override', code: `import java.util.Objects;
+
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+        Student s = (Student) o;
+        return id == s.id && Objects.equals(name, s.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name);
+    }
+}`, output: 'Now Student works reliably inside HashSet & HashMap!' }
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Which access modifier restricts access to the SAME class only?', options: ['default', 'protected', 'public', 'private'], answer: 3, explain: '`private` hides fields/methods so only code inside that exact class can touch them.' },
+        { q: 'The `Object` class lives inside which package?', options: ['java.util', 'java.io', 'java.lang', 'java.net'], answer: 2, explain: '`java.lang` is auto-imported in every Java file and holds Object, String, Math, System, etc.' },
+        { q: 'What does `==` check on two `String` objects created with `new`?', options: ['Their content', 'Their length', 'Their reference (memory address)', 'Their hash code'], answer: 2, explain: 'Use `.equals()` to compare String text; `==` checks whether both variables point to the same object.' },
+        { q: 'Which method MUST be overridden along with `equals()` for correct `HashMap` behavior?', options: ['toString()', 'hashCode()', 'clone()', 'finalize()'], answer: 1, explain: 'Equal objects must produce identical hash codes so HashMap/HashSet look in the right bucket.' },
+        { q: 'What does `protected` allow that `default` (no modifier) does NOT?', options: ['Access from any class', 'Access from subclasses in other packages', 'Access from static methods', 'Nothing different'], answer: 1, explain: '`protected` grants package access PLUS child subclasses in different packages.' },
+        { q: 'Which `Object` method returns the runtime class of an object?', options: ['hashCode()', 'equals()', 'getClass()', 'toString()'], answer: 2, explain: '`obj.getClass()` tells you the actual runtime Class object.' },
+        { q: 'Why do developers use `instanceof` before downcasting an object?', options: ['To speed up loops', 'To prevent a ClassCastException crash', 'To free Heap memory', 'To import packages'], answer: 1, explain: 'Checking `if (a instanceof Dog)` ensures the cast `(Dog) a` is safe.' },
+        { q: 'Which package contains `ArrayList`, `HashMap`, and `Scanner`?', options: ['java.lang', 'java.io', 'java.util', 'java.net'], answer: 2, explain: '`java.util` holds utility classes and the Collections Framework.' },
+        { q: 'If `Student s1` and `s2` have `s1.equals(s2) == true`, what must be true about their hashCodes?', options: ['They must be different', 'They must be equal', 'They must be zero', 'They must be negative'], answer: 1, explain: 'The Java hashCode contract guarantees equal objects always share the same hashCode.' }
+      ]
+    },
+    {
+      id: 'ch9',
+      number: 9,
+      title: 'Abstract Classes, Interfaces & Annotations',
+      subtitle: 'Contracts, multiple inheritance, Diamond Problem, Java 8 default methods & @Override',
+      sections: [
+        {
+          id: 'ch9-s1',
+          num: '9.1',
+          title: 'Abstract Classes vs Interfaces',
+          readTime: '4 min',
+          tldr: 'Abstract class = partial blueprint with shared code. Interface = pure capability contract you can mix and match!',
+          blocks: [
+            { type: 'table', headers: ['Feature', 'Abstract Class', 'Interface'], rows: [
+              ['Can instantiate with `new`?', 'No', 'No'],
+              ['Methods', 'Abstract + normal concrete methods', 'Abstract (plus Java 8+ <code>default</code> &amp; <code>static</code>)'],
+              ['Constructors?', 'Yes!', 'No'],
+              ['Fields', 'Any normal fields/state', 'Implicitly <code>public static final</code> constants'],
+              ['Multiple inheritance?', 'Only extend <strong>1</strong> class', 'Implement <strong>MANY</strong> interfaces!']
+            ]},
+            { type: 'code', title: 'Abstract Class + Multiple Interfaces Together', code: `abstract class Shape {
+    abstract double area(); // child MUST implement
+    void describe() {
+        System.out.println("I am a shape.");
+    }
+}
+
+interface Flyable { void fly(); }
+interface Swimmable { void swim(); }
+
+class Circle extends Shape {
+    double r;
+    Circle(double r) { this.r = r; }
+    @Override double area() { return Math.PI * r * r; }
+}
+
+class Duck implements Flyable, Swimmable {
+    public void fly()  { System.out.println("Duck flies!"); }
+    public void swim() { System.out.println("Duck swims!"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Circle c = new Circle(2);
+        c.describe();
+        System.out.printf("Area = %.2f%n", c.area());
+        Duck d = new Duck();
+        d.fly(); d.swim();
+    }
+}`, output: 'I am a shape.\nArea = 12.57\nDuck flies!\nDuck swims!' }
+          ]
+        },
+        {
+          id: 'ch9-s2',
+          num: '9.2',
+          title: 'Diamond Problem, Default Methods & Annotations',
+          readTime: '3 min',
+          tldr: 'How Java solves multiple-inheritance confusion, adds bodies inside interfaces (Java 8+), and uses `@` metadata tags.',
+          blocks: [
+            { type: 'diagram', key: 'diamondProblem', caption: 'The Diamond Problem: if both B & C define show(), which one does D inherit?' },
+            { type: 'callout', variant: 'important', title: 'How Java Solves the Diamond Problem', html: '1. Classes cannot extend two parent classes.<br>2. If two <strong>interfaces</strong> define the exact same <code>default</code> method, Java forces your implementing class to <strong>override it</strong> and resolve the conflict explicitly!' },
+            { type: 'code', title: 'Java 8+ default & static Interface Methods', code: `interface Greeter {
+    default void greet() {
+        System.out.println("Hello from default!");
+    }
+    static void info() {
+        System.out.println("Greeter v1.0");
+    }
+}
+
+class Friend implements Greeter {}
+
+public class Main {
+    public static void main(String[] args) {
+        new Friend().greet(); // inherited default method
+        Greeter.info();       // called on interface name!
+    }
+}`, output: 'Hello from default!\nGreeter v1.0' },
+            { type: 'h3', text: 'Common Java Annotations (@Tags)' },
+            { type: 'table', headers: ['Annotation', 'What It Tells the Compiler'], rows: [
+              ['<code>@Override</code>', 'Verify this method really overrides a parent/interface method'],
+              ['<code>@Deprecated</code>', 'Warns other developers this method is old/outdated'],
+              ['<code>@SuppressWarnings</code>', 'Hides selected compiler warnings'],
+              ['<code>@FunctionalInterface</code>', 'Guarantees the interface has <strong>exactly 1</strong> abstract method (for Lambdas!)']
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'An abstract class in Java CAN have:', options: ['No methods at all', 'Only abstract methods', 'Both abstract and concrete methods', 'Multiple parent classes'], answer: 2, explain: 'Abstract classes can mix shared concrete code with abstract methods subclasses must implement.' },
+        { q: 'How many abstract methods can a Functional Interface have?', options: ['0', '1', '2', 'Unlimited'], answer: 1, explain: 'A Functional Interface has EXACTLY ONE abstract method (allowing Lambda expressions).' },
+        { q: 'Which keyword is used by a class to implement an interface?', options: ['extends', 'inherits', 'implements', 'uses'], answer: 2, explain: 'Classes `extends` another class and `implements` one or more interfaces.' },
+        { q: 'The Diamond Problem arises with:', options: ['Multiple interface implementation only', 'Multiple class inheritance', 'Method overloading', 'Singleton pattern'], answer: 1, explain: 'Ambiguity occurs when a class could inherit two conflicting versions of a method from two parent classes.' },
+        { q: '@Override is an example of:', options: ['A class', 'An annotation', 'An interface', 'A constructor'], answer: 1, explain: 'Annotations start with `@` and attach metadata instructions for compilers/tools.' },
+        { q: 'Fields declared inside a Java interface are implicitly:', options: ['private final', 'public static final', 'protected transient', 'package-private'], answer: 1, explain: 'Interface variables are always constants (`public static final`).' },
+        { q: 'Why did Java 8 introduce `default` methods inside interfaces?', options: ['To delete abstract classes', 'To add new methods with bodies without breaking older implementing classes', 'To stop garbage collection', 'To enable pointers'], answer: 1, explain: 'Existing classes keep compiling because they inherit the default body automatically.' },
+        { q: 'How do you call a `static` method defined inside an interface `Greeter`?', options: ['new Greeter().info()', 'Greeter.info()', 'this.info()', 'super.info()'], answer: 1, explain: 'Interface static methods belong to the interface itself: `InterfaceName.method()`.' },
+        { q: 'If two interfaces give the SAME `default` method to one class, what must the class do?', options: ['Do nothing', 'Override the method explicitly to pick or define behavior', 'Delete both interfaces', 'Mark the class final'], answer: 1, explain: 'Java forces the implementing class to resolve the ambiguity itself.' }
+      ]
+    }
+  ]
+});
+
+</script>
+  <script>
+window.JAVA_PARTS = window.JAVA_PARTS || [];
+
+window.JAVA_PARTS.push({
+  id: 'part4',
+  number: 4,
+  title: 'Advanced Developer Java',
+  shortTitle: 'Generics, Lambdas & Collections',
+  description: 'Generics & wildcards, Java 8 Lambdas, Exception Handling, custom exceptions, shallow vs deep copy, Collections Framework & Enums.',
+  color: '#34d399',
+  softColor: 'rgba(52, 211, 153, 0.13)',
+  chapters: [
+    {
+      id: 'ch10',
+      number: 10,
+      title: 'Generics, Lambda, Exceptions & Cloning',
+      subtitle: 'Type safety, wildcards, functional code, try-catch-finally & copying objects',
+      sections: [
+        {
+          id: 'ch10-s1',
+          num: '10.1',
+          title: 'Generics, Wildcards & Java 8 Lambdas',
+          readTime: '4 min',
+          tldr: 'Write reusable type-safe containers (`Box<T>`) and ultra-clean short functions with `->`.',
+          blocks: [
+            { type: 'p', html: '<span class="lead-label">Generics:</span> Let classes and methods work with any object type while catching wrong-type bugs at <strong>compile time</strong> — zero messy casting!' },
+            { type: 'code', title: 'Generic Box<T> & Wildcards', code: `class Box<T> {
+    private T value;
+    Box(T v) { this.value = v; }
+    T get()  { return value; }
+}
+
+public class GenericDemo {
+    public static void main(String[] args) {
+        Box<Integer> numBox = new Box<>(42);
+        Box<String>  txtBox = new Box<>("Java!");
+        System.out.println(numBox.get() + " -> " + txtBox.get());
+    }
+}
+
+// Wildcard types (?):
+// List<?>                --> any unknown type (unbounded)
+// List<? extends Number> --> Number or subclasses (Integer, Double...)
+// List<? super Integer>  --> Integer or superclasses (Number, Object...)`, output: '42 -> Java!' },
+            { type: 'code', title: 'Lambda Expressions (Java 8+) — Short & Clean!', code: `// Without Lambda (long anonymous class)
+Runnable r1 = new Runnable() {
+    public void run() {
+        System.out.println("Old way");
+    }
+};
+
+// With Lambda! (parameters) -> expression
+Runnable r2 = () -> System.out.println("Lambda way!");
+
+r1.run();
+r2.run();
+// Common functional interfaces: Runnable, Comparator, Predicate, Function, Consumer`, output: 'Old way\nLambda way!' }
+          ]
+        },
+        {
+          id: 'ch10-s2',
+          num: '10.2',
+          title: 'Exception Handling, Custom Exceptions & Cloning',
+          readTime: '4 min',
+          tldr: 'Catch errors cleanly so apps don’t crash, build your own exceptions, and avoid shallow-copy surprises.',
+          blocks: [
+            { type: 'table', headers: ['Keyword', 'Simple Purpose'], rows: [
+              ['<code>try</code>', 'Code that might throw an error'],
+              ['<code>catch</code>', 'Handles the error safely instead of crashing'],
+              ['<code>finally</code>', '<strong>Always runs!</strong> (cleanup: close files/connections)'],
+              ['<code>throw</code>', 'Manually raise an exception right now'],
+              ['<code>throws</code>', 'Warns callers this method might throw an exception']
+            ]},
+            { type: 'simpleGrid', cards: [
+              { title: 'Checked Exceptions (Compile-time)', body: 'Java FORCES you to handle them with <code>try-catch</code> or <code>throws</code>. Examples: <code>IOException</code>, <code>SQLException</code>.' },
+              { title: 'Unchecked (RuntimeException)', body: 'Checked only at runtime (not forced). Examples: <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>.' }
+            ]},
+            { type: 'code', title: 'try-catch-finally + Custom Exception', code: `class InsufficientFundsException extends Exception {
+    public InsufficientFundsException(String msg) {
+        super(msg);
+    }
+}
+
+public class BankApp {
+    static void withdraw(double bal, double amt) throws InsufficientFundsException {
+        if (amt > bal) {
+            throw new InsufficientFundsException("Balance too low!");
+        }
+        System.out.println("Withdrew: " + amt);
+    }
+
+    public static void main(String[] args) {
+        try {
+            withdraw(100, 250);
+        } catch (InsufficientFundsException e) {
+            System.out.println("Caught: " + e.getMessage());
+        } finally {
+            System.out.println("Transaction finished (always runs).");
+        }
+    }
+}`, output: 'Caught: Balance too low!\nTransaction finished (always runs).' },
+            { type: 'callout', variant: 'mistake', title: 'Shallow Copy vs Deep Copy', html: '<strong>Shallow Copy:</strong> Copies the outer object, but nested inner objects are <strong>still shared</strong>! Java’s default <code>clone()</code> does a shallow copy.<br><strong>Deep Copy:</strong> Copies the outer object <em>and</em> makes fresh independent copies of every inner object inside it.' }
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Lambdas were introduced in which version of Java?', options: ['Java 5', 'Java 7', 'Java 8', 'Java 11'], answer: 2, explain: 'Java 8 added Lambda expressions, functional interfaces, default interface methods, and Streams!' },
+        { q: 'Which block ALWAYS executes in a `try-catch-finally` statement?', options: ['try', 'catch', 'finally', 'None of the above'], answer: 2, explain: '`finally` runs whether an exception occurred or not — perfect for closing files or resources.' },
+        { q: '`IOException` is a:', options: ['Unchecked exception', 'Checked exception', 'Error', 'RuntimeException'], answer: 1, explain: 'Checked exceptions like IOException and SQLException must be handled or declared with `throws`.' },
+        { q: '`NullPointerException` is a:', options: ['Checked exception', 'Error', 'Unchecked / RuntimeException', 'Compiler warning'], answer: 2, explain: 'Subclasses of RuntimeException are unchecked and happen at runtime.' },
+        { q: 'A Shallow Copy copies:', options: ['All nested objects deeply', 'Only references to nested objects (inner objects stay shared)', 'Only static methods', 'Nothing'], answer: 1, explain: 'Changing a nested object inside a shallow copy also affects the original!' },
+        { q: 'Java’s default `Object.clone()` produces a:', options: ['Deep copy', 'Shallow copy', 'New empty object', 'Serialized file'], answer: 1, explain: 'For a true deep copy, you must manually clone each nested object too.' },
+        { q: 'What wildcard represents `Number` or any of its subclasses (upper bounded)?', options: ['List<?>', 'List<? extends Number>', 'List<? super Number>', 'List<Number!>'], answer: 1, explain: '`? extends Number` is an upper-bounded wildcard accepting Number, Integer, Double, etc.' },
+        { q: 'What is the difference between `throw` and `throws`?', options: ['They are identical', '`throw` raises an exception right now; `throws` declares it in the method signature', '`throws` catches errors', '`throw` is only for Strings'], answer: 1, explain: 'Use `throw new MyEx()` inside code, and `throws MyEx` after method parameters.' },
+        { q: 'To create a custom CHECKED exception, your class should extend:', options: ['Exception', 'RuntimeException', 'Object', 'String'], answer: 0, explain: 'Extending `Exception` creates a checked exception; extending `RuntimeException` creates an unchecked one.' },
+        { q: 'What is the main benefit of Generics (`ArrayList<String>`)?', options: ['Compile-time type safety without casting', 'Faster Wi-Fi', 'Deletes old objects', 'Replaces classes'], answer: 0, explain: 'Generics stop you from accidentally slipping an Integer into a List of Strings.' }
+      ]
+    },
+    {
+      id: 'ch11',
+      number: 11,
+      title: 'Collections Framework & Enums',
+      subtitle: 'List, Set, Queue, Map, ArrayList vs Vector & rich Java Enums',
+      sections: [
+        {
+          id: 'ch11-s1',
+          num: '11.1',
+          title: 'Collections Hierarchy & ArrayList vs Vector',
+          readTime: '3 min',
+          tldr: 'Ready-made data structures so you never reinvent lists, sets, queues, or key-value maps from scratch!',
+          blocks: [
+            { type: 'diagram', key: 'collectionsTree', caption: 'Notice Map is its own separate hierarchy (it does NOT extend Collection!)' },
+            { type: 'table', headers: ['Interface', 'Key Rule', 'Common Classes'], rows: [
+              ['<code>List</code>', 'Ordered · <strong>Allows duplicates</strong>', '<code>ArrayList</code>, <code>LinkedList</code>, <code>Vector</code>'],
+              ['<code>Set</code>', '<strong>NO duplicates</strong> allowed', '<code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code>'],
+              ['<code>Queue</code>', 'FIFO (First-In, First-Out)', '<code>LinkedList</code>, <code>PriorityQueue</code>'],
+              ['<code>Map</code>', '<strong>Key → Value</strong> pairs (separate!)', '<code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>']
+            ]},
+            { type: 'table', headers: ['Feature', 'ArrayList', 'Vector'], rows: [
+              ['Thread-safe (synchronized)?', 'No (faster!)', 'Yes (slower)'],
+              ['Growth when full', 'Grows by <strong>50%</strong>', '<strong>Doubles (100%)</strong>'],
+              ['Best choice', 'Single-threaded code (almost always!)', 'Legacy (use <code>CopyOnWriteArrayList</code> today)']
+            ]},
+            { type: 'code', title: 'List, Set & Map Quick Example', code: `import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("Java"); list.add("Java"); // duplicates OK!
+
+        Set<String> set = new HashSet<>(list); // removes duplicate!
+
+        Map<String, Integer> scores = new HashMap<>();
+        scores.put("Aarav", 95);
+        scores.put("Riya", 98);
+
+        System.out.println("List size: " + list.size());
+        System.out.println("Set: " + set);
+        System.out.println("Riya's score: " + scores.get("Riya"));
+    }
+}`, output: 'List size: 2\nSet: [Java]\nRiya\'s score: 98' }
+          ]
+        },
+        {
+          id: 'ch11-s2',
+          num: '11.2',
+          title: 'Enums — Smart Constants with Methods',
+          readTime: '2 min',
+          tldr: 'Enums represent fixed choices (days, statuses, planets) — and can even hold fields, constructors & methods!',
+          blocks: [
+            { type: 'p', html: 'An <strong><code>enum</code></strong> defines a fixed set of named constants. Every enum automatically extends <strong><code>java.lang.Enum</code></strong> (so it cannot extend another class, though it can implement interfaces!).' },
+            { type: 'code', title: 'Enum with Constructor, Field & Method', code: `enum Planet {
+    MERCURY(3.303e23),
+    EARTH(5.976e24);
+
+    private final double mass;
+
+    Planet(double mass) {
+        this.mass = mass;
+    }
+
+    double getMass() {
+        return mass;
+    }
+}
+
+public class EnumDemo {
+    public static void main(String[] args) {
+        Planet home = Planet.EARTH;
+        System.out.println(home + " mass = " + home.getMass());
+    }
+}`, output: 'EARTH mass = 5.976E24' },
+            { type: 'callout', variant: 'revision', title: 'Quick Recap — Chapter 11 (You Completed JavaCraft! 🎉)', list: [
+              'List = ordered & duplicates allowed · Set = unique only · Queue = FIFO.',
+              'Map stores Key → Value pairs in a SEPARATE hierarchy (not a Collection child).',
+              'ArrayList = faster, grows 50%, not synchronized. Vector = synchronized, doubles.',
+              'Enums extend java.lang.Enum and can have fields, constructors & methods!'
+            ]}
+          ]
+        }
+      ],
+      quiz: [
+        { q: 'Which Collection interface allows duplicate elements and keeps insertion order?', options: ['Set', 'Map', 'List', 'None of these'], answer: 2, explain: 'List (ArrayList, LinkedList, Vector) keeps elements in order and allows duplicates.' },
+        { q: 'Which is thread-safe (synchronized): `ArrayList` or `Vector`?', options: ['ArrayList', 'Vector', 'Both', 'Neither'], answer: 1, explain: '`Vector` is synchronized (and slower); `ArrayList` is non-synchronized and preferred for normal single-thread code.' },
+        { q: 'What class do all Java `enum` types implicitly extend?', options: ['Object directly', 'java.lang.Enum', 'Comparable', 'Serializable'], answer: 1, explain: 'Because enums already extend `java.lang.Enum`, they cannot extend another class.' },
+        { q: 'Which structure maps unique keys to values (separate from `Collection`)?', options: ['List', 'Set', 'Queue', 'Map'], answer: 3, explain: 'Map (HashMap, LinkedHashMap, TreeMap) uses key-value pairs and sits in its own hierarchy.' },
+        { q: 'When `ArrayList` fills up, how much does it grow compared to `Vector`?', options: ['ArrayList grows 50%; Vector doubles (100%)', 'Both shrink', 'Vector grows 10%', 'Both stay fixed forever'], answer: 0, explain: 'ArrayList grows more conservatively (+50%) to save memory.' },
+        { q: 'Which `Set` implementation automatically keeps elements in sorted order?', options: ['HashSet', 'LinkedHashSet', 'TreeSet', 'ArrayList'], answer: 2, explain: '`TreeSet` stores unique elements sorted in natural order.' },
+        { q: 'What happens if you add `"Java"` twice to a `HashSet<String>`?', options: ['It throws an error', 'It stores only ONE copy of "Java"', 'It stores two copies', 'It deletes the set'], answer: 1, explain: 'Sets never allow duplicate elements!' },
+        { q: 'Can a Java `enum` have its own constructors, fields, and methods?', options: ['No, only plain names', 'Yes — each constant can carry custom data', 'Only in Python', 'Only static fields'], answer: 1, explain: 'Like `Planet.EARTH(5.976e24)`, enums are full-fledged classes with private constructors and methods.' },
+        { q: 'What is the root interface at the very top of `List`, `Set`, and `Queue`?', options: ['Map', 'Iterable', 'String', 'Runnable'], answer: 1, explain: '`Collection` extends `Iterable`, enabling enhanced `for-each` loops.' },
+        { q: 'Which modern list class is recommended instead of `Vector` when you need thread safety?', options: ['ArrayList', 'CopyOnWriteArrayList', 'HashSet', 'Enum'], answer: 1, explain: '`CopyOnWriteArrayList` provides better modern concurrency than legacy `Vector`.' }
+      ]
+    }
+  ]
+});
+
+</script>
+  <script>
+/* =========================================================
+   JavaCraft — Predict-the-Output Code Drills & Cheat Sheets
+   ========================================================= */
+
+window.JAVA_DRILLS = [
+  {
+    title: 'Drill 1 — Two References, One Object',
+    level: 'Easy',
+    code: `class Dog { String name = "Max"; }
+
+Dog d1 = new Dog();
+Dog d2 = d1;        // copies the ADDRESS, not the dog!
+d2.name = "Bruno";
+System.out.println(d1.name);`,
+    output: 'Bruno',
+    explain: 'Both d1 and d2 on the Stack point to the exact same Dog object on the Heap. Changing d2.name updates that one shared object!'
+  },
+  {
+    title: 'Drill 2 — == vs .equals() on Strings',
+    level: 'Interview Favorite',
+    code: `String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);
+System.out.println(a.equals(b));`,
+    output: 'false\ntrue',
+    explain: '== compares memory addresses (different objects!). .equals() compares the actual text inside ("Java" == "Java").'
+  },
+  {
+    title: 'Drill 3 — Pass-by-Value Trap',
+    level: 'Tricky',
+    code: `static void change(int x) {
+    x = 99;
+}
+
+int num = 10;
+change(num);
+System.out.println(num);`,
+    output: '10',
+    explain: 'Java is strictly pass-by-value. Only a COPY of 10 went into change(), so num stays 10!'
+  },
+  {
+    title: 'Drill 4 — Explicit Typecasting',
+    level: 'Easy',
+    code: `double price = 9.99;
+int whole = (int) price;
+System.out.println(whole);`,
+    output: '9',
+    explain: 'Narrowing double → int chops off the decimal part (it does NOT round to 10!).'
+  },
+  {
+    title: 'Drill 5 — Runtime Polymorphism',
+    level: 'Core OOP',
+    code: `class Animal {
+    void speak() { System.out.println("Sound"); }
+}
+class Cat extends Animal {
+    @Override
+    void speak() { System.out.println("Meow"); }
+}
+
+Animal pet = new Cat();
+pet.speak();`,
+    output: 'Meow',
+    explain: 'The reference type is Animal, but the REAL object on the Heap is Cat. Java picks Cat’s speak() at runtime!'
+  },
+  {
+    title: 'Drill 6 — Shared static Counter',
+    level: 'Easy',
+    code: `class Counter {
+    static int count = 0;
+    Counter() { count++; }
+}
+
+new Counter();
+new Counter();
+new Counter();
+System.out.println(Counter.count);`,
+    output: '3',
+    explain: 'A static variable has only ONE shared copy for the whole class — every new Counter bumps the same count.'
+  },
+  {
+    title: 'Drill 7 — try / catch / finally Order',
+    level: 'Important',
+    code: `try {
+    System.out.print("A ");
+    int x = 10 / 0;
+    System.out.print("B ");
+} catch (ArithmeticException e) {
+    System.out.print("C ");
+} finally {
+    System.out.print("D");
+}`,
+    output: 'A C D',
+    explain: 'Line 10/0 crashes before B prints, jumps straight to catch (prints C), and finally ALWAYS runs (prints D).'
+  },
+  {
+    title: 'Drill 8 — Varargs Sum Method',
+    level: 'Medium',
+    code: `static int sum(int... nums) {
+    int total = 0;
+    for (int n : nums) total += n;
+    return total;
+}
+
+System.out.println(sum(2, 4, 6));
+System.out.println(sum(10, 20));`,
+    output: '12\n30',
+    explain: 'Varargs (int...) packs any number of arguments into an array behind the scenes!'
+  }
+];
+
+</script>
+  <script>
+/* =========================================================
+   JavaCraft — Java Mastery PWA Core Application
+   Auto-resume, syntax highlighting, code drills, quizzes & offline
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'javamastery_state_v1';
+  const PARTS = window.JAVA_PARTS || [];
+  const DRILLS = window.JAVA_DRILLS || [];
+
+  const ALL_SECTIONS = [];
+  const SECTION_MAP = new Map();
+  const CHAPTER_MAP = new Map();
+
+  PARTS.forEach((part) => {
+    part.chapters.forEach((ch) => {
+      CHAPTER_MAP.set(ch.id, { part, ch });
+      ch.sections.forEach((sec) => {
+        const entry = { part, ch, sec, index: ALL_SECTIONS.length };
+        ALL_SECTIONS.push(entry);
+        SECTION_MAP.set(sec.id, entry);
+      });
+    });
+  });
+
+  const defaultState = {
+    lastView: 'home',
+    lastSectionId: null,
+    scrollRatioBySection: {},
+    completed: [],
+    bookmarks: [],
+    fontSize: 16,
+    shade: 'slate',
+    autoResume: true,
+    expandedChapters: ['ch1'],
+    installDismissed: false,
+    quizBest: {}
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultState };
+      const p = JSON.parse(raw);
+      return {
+        ...defaultState,
+        ...p,
+        scrollRatioBySection: p.scrollRatioBySection || {},
+        completed: Array.isArray(p.completed) ? p.completed : [],
+        bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks : [],
+        expandedChapters: Array.isArray(p.expandedChapters) ? p.expandedChapters : ['ch1'],
+        quizBest: p.quizBest || {}
+      };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+
+  let state = loadState();
+  let currentSectionId = null;
+  let currentView = 'home';
+  let activePartFilter = 'all';
+  let toastTimer = null;
+  let scrollSaveTimer = null;
+  let deferredInstallPrompt = null;
+  let quizSession = null;
+  let restoringScroll = false;
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    sidebar: $('sidebar'),
+    sidebarBackdrop: $('sidebarBackdrop'),
+    sidebarNav: $('sidebarNav'),
+    sidebarProgressPct: $('sidebarProgressPct'),
+    sidebarProgressFill: $('sidebarProgressFill'),
+    sidebarProgressMeta: $('sidebarProgressMeta'),
+    menuBtn: $('menuBtn'),
+    closeSidebarBtn: $('closeSidebarBtn'),
+    brandHomeBtn: $('brandHomeBtn'),
+    topbarEyebrow: $('topbarEyebrow'),
+    topbarTitle: $('topbarTitle'),
+    bookmarkPageBtn: $('bookmarkPageBtn'),
+    searchToggleBtn: $('searchToggleBtn'),
+    searchOverlay: $('searchOverlay'),
+    searchInput: $('searchInput'),
+    searchCloseBtn: $('searchCloseBtn'),
+    searchResults: $('searchResults'),
+    readerPrefsBtn: $('readerPrefsBtn'),
+    prefsPopover: $('prefsPopover'),
+    fontDecBtn: $('fontDecBtn'),
+    fontIncBtn: $('fontIncBtn'),
+    fontSizeVal: $('fontSizeVal'),
+    autoResumeToggle: $('autoResumeToggle'),
+    resetProgressBtn: $('resetProgressBtn'),
+    scrollProgressBar: $('scrollProgressBar'),
+    installBanner: $('installBanner'),
+    installAppBtn: $('installAppBtn'),
+    dismissInstallBtn: $('dismissInstallBtn'),
+    mainContent: $('mainContent'),
+    toast: $('toast')
+  };
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Single-pass Java Syntax Highlighter (safe against double-escaping!)
+  const JAVA_KW = new Set([
+    'public','private','protected','static','final','abstract','class','interface','extends',
+    'implements','enum','new','return','if','else','for','while','do','switch','case','default',
+    'break','continue','try','catch','finally','throw','throws','super','this','void','boolean',
+    'byte','short','int','long','float','double','char','package','import','instanceof','true','false','null'
+  ]);
+  const TOKEN_RE = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?[fFdDlL]?\b|\b[A-Za-z_]\w*\b)/g;
+
+  function highlightJava(code) {
+    let out = '';
+    let last = 0;
+    TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = TOKEN_RE.exec(code)) !== null) {
+      out += escapeHtml(code.slice(last, m.index));
+      const tok = m[0];
+      if (tok.startsWith('//') || tok.startsWith('/*')) {
+        out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+      } else if (tok.startsWith('"') || tok.startsWith("'")) {
+        out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+      } else if (tok.startsWith('@')) {
+        out += `<span class="tok-ann">${escapeHtml(tok)}</span>`;
+      } else if (/^\d/.test(tok)) {
+        out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+      } else if (JAVA_KW.has(tok)) {
+        out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+      } else if (/^[A-Z]/.test(tok)) {
+        out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
+      } else if (code[TOKEN_RE.lastIndex] === '(') {
+        out += `<span class="tok-fn">${escapeHtml(tok)}</span>`;
+      } else {
+        out += escapeHtml(tok);
+      }
+      last = TOKEN_RE.lastIndex;
+    }
+    out += escapeHtml(code.slice(last));
+    return out;
+  }
+
+  function renderCodeCard(title, code, output) {
+    const id = 'code-' + Math.random().toString(36).slice(2, 9);
+    return `
+      <div class="code-card">
+        <div class="code-head">
+          <div class="code-title"><span class="code-dots"><i></i><i></i><i></i></span><span>${escapeHtml(title || 'Java Example')}</span></div>
+          <button class="copy-btn" data-copy-target="${id}" type="button">Copy</button>
+        </div>
+        <pre><code id="${id}" style="background:none;border:none;padding:0;color:inherit;font-size:inherit;">${highlightJava(code)}</code></pre>
+        ${output ? `<div class="code-output"><span class="code-output-lbl">Output</span>${escapeHtml(output)}</div>` : ''}
+      </div>`;
+  }
+
+  function wireCopyButtons(container) {
+    container.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const node = document.getElementById(btn.dataset.copyTarget);
+        if (!node) return;
+        const text = node.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+      });
+    });
+  }
+
+  function showToast(msg, duration = 2600) {
+    clearTimeout(toastTimer);
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, duration);
+  }
+
+  function applyPrefs() {
+    const size = Math.min(20, Math.max(14, Number(state.fontSize) || 16));
+    state.fontSize = size;
+    document.documentElement.style.setProperty('--font-size', `${size}px`);
+    el.fontSizeVal.textContent = `${size}px`;
+
+    const shade = ['slate', 'midnight', 'warm'].includes(state.shade) ? state.shade : 'slate';
+    state.shade = shade;
+    document.documentElement.setAttribute('data-shade', shade);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', shade === 'midnight' ? '#05070b' : shade === 'warm' ? '#141210' : '#0d1117');
+    }
+    document.querySelectorAll('button[data-shade]').forEach((b) => b.classList.toggle('active', b.dataset.shade === shade));
+    el.autoResumeToggle.textContent = state.autoResume ? 'ON' : 'OFF';
+    el.autoResumeToggle.classList.toggle('active', !!state.autoResume);
+  }
+
+  function setAccent(color, soft) {
+    document.documentElement.style.setProperty('--accent', color || '#fb923c');
+    document.documentElement.style.setProperty('--accent-soft', soft || 'rgba(251, 146, 60, 0.14)');
+  }
+
+  function isDone(id) { return state.completed.includes(id); }
+  function isBookmarked(id) { return state.bookmarks.includes(id); }
+
+  function toggleDone(id) {
+    const i = state.completed.indexOf(id);
+    if (i >= 0) { state.completed.splice(i, 1); showToast('Marked unread'); }
+    else { state.completed.push(id); showToast('Completed ✓'); }
+    saveState(); updateProgressUI(); renderSidebar();
+  }
+
+  function toggleBookmark(id) {
+    const i = state.bookmarks.indexOf(id);
+    if (i >= 0) { state.bookmarks.splice(i, 1); showToast('Removed from Saved'); }
+    else { state.bookmarks.push(id); showToast('Saved for revision ★'); }
+    saveState(); updateBookmarkIcon();
+  }
+
+  function updateBookmarkIcon() {
+    if (currentView !== 'lesson' || !currentSectionId) { el.bookmarkPageBtn.hidden = true; return; }
+    el.bookmarkPageBtn.hidden = false;
+    const active = isBookmarked(currentSectionId);
+    el.bookmarkPageBtn.classList.toggle('bookmarked', active);
+    const svg = el.bookmarkPageBtn.querySelector('svg');
+    if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
+  }
+
+  function getPartStats(part) {
+    let total = 0, done = 0;
+    part.chapters.forEach((ch) => ch.sections.forEach((s) => { total++; if (isDone(s.id)) done++; }));
+    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  }
+
+  function updateProgressUI() {
+    const total = ALL_SECTIONS.length;
+    const done = state.completed.filter((id) => SECTION_MAP.has(id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    el.sidebarProgressPct.textContent = `${pct}%`;
+    el.sidebarProgressFill.style.width = `${pct}%`;
+    el.sidebarProgressMeta.textContent = `${done} of ${total} topics done`;
+  }
+
+  function updateBottomNav(view) {
+    const m = view === 'lesson' ? 'chapters' : view;
+    document.querySelectorAll('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.view === m));
+  }
+
+  function openSidebar() { el.sidebar.classList.add('open'); el.sidebarBackdrop.classList.add('show'); }
+  function closeSidebar() { el.sidebar.classList.remove('open'); el.sidebarBackdrop.classList.remove('show'); }
+
+  function renderSidebar() {
+    el.sidebarNav.innerHTML = PARTS.map((part) => `
+      <div class="nav-vol-group">
+        <div class="nav-vol-title">
+          <span class="nav-vol-dot" style="background:${part.color}"></span>
+          <span>Part ${part.number} · ${part.shortTitle}</span>
+        </div>
+        ${part.chapters.map((ch) => {
+          const expanded = state.expandedChapters.includes(ch.id);
+          return `
+            <button class="nav-chapter-btn ${expanded ? 'expanded' : ''}" data-ch-toggle="${ch.id}">
+              <span>Ch ${ch.number}: ${ch.title}</span>
+              <svg class="chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="nav-section-list ${expanded ? 'open' : ''}">
+              ${ch.sections.map((s) => `
+                <button class="nav-sec-btn ${currentView === 'lesson' && currentSectionId === s.id ? 'active' : ''} ${isDone(s.id) ? 'done' : ''}" data-open-sec="${s.id}">
+                  <span class="nav-sec-status">✓</span>
+                  <span>${s.num} ${s.title}</span>
+                </button>
+              `).join('')}
+            </div>`;
+        }).join('')}
+      </div>
+    `).join('');
+
+    el.sidebarNav.querySelectorAll('[data-ch-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.chToggle;
+        const i = state.expandedChapters.indexOf(id);
+        if (i >= 0) state.expandedChapters.splice(i, 1); else state.expandedChapters.push(id);
+        saveState(); renderSidebar();
+      });
+    });
+    el.sidebarNav.querySelectorAll('[data-open-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => { openSection(btn.dataset.openSec); closeSidebar(); });
+    });
+  }
+
+  // Scroll auto-resume tracking
+  function captureCurrentScroll() {
+    if (currentView !== 'lesson' || !currentSectionId || restoringScroll) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    state.scrollRatioBySection[currentSectionId] = Number(ratio.toFixed(4));
+    el.scrollProgressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+    saveState();
+  }
+
+  function updateScrollBarOnly() {
+    if (currentView !== 'lesson') { el.scrollProgressBar.style.width = '0%'; return; }
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    el.scrollProgressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+  }
+
+  function restoreScrollForSection(secId) {
+    const ratio = state.scrollRatioBySection[secId] || 0;
+    restoringScroll = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: Math.round(ratio * maxScroll), behavior: 'instant' });
+      updateScrollBarOnly();
+      setTimeout(() => { restoringScroll = false; }, 160);
+    }));
+  }
+
+  function renderBlock(b) {
+    switch (b.type) {
+      case 'p': return `<p>${b.html}</p>`;
+      case 'h3': return `<h3>${b.text}</h3>`;
+      case 'list': return `<ul class="lesson-list">${b.items.map((it) => `<li>${it}</li>`).join('')}</ul>`;
+      case 'steps': return `<ol class="lesson-steps">${b.items.map((it) => `<li><div>${it}</div></li>`).join('')}</ol>`;
+      case 'simpleGrid': return `<div class="simple-grid">${b.cards.map((c) => `<div class="mini-card"><strong>${c.title}</strong><span>${c.body}</span></div>`).join('')}</div>`;
+      case 'table': return `<div class="table-wrap"><table class="data-table"><thead><tr>${b.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      case 'code': return renderCodeCard(b.title, b.code, b.output);
+      case 'callout': {
+        const icons = { analogy: '💡', tip: '⚡', important: '✅', mistake: '⚠️', remember: '🧠', revision: '📝' };
+        const body = b.list ? `<ul>${b.list.map((li) => `<li>${li}</li>`).join('')}</ul>` : `<p>${b.html}</p>`;
+        return `<div class="callout callout-${b.variant}"><div class="callout-title"><span>${icons[b.variant] || '•'}</span><span>${b.title}</span></div>${body}</div>`;
+      }
+      case 'diagram': {
+        const svg = (window.JAVA_DIAGRAMS && window.JAVA_DIAGRAMS[b.key]) || '';
+        return `<figure class="diagram-card" style="margin:0"><figcaption class="diagram-caption">${b.caption}</figcaption><div class="diagram-scroll">${svg}</div></figure>`;
+      }
+      default: return '';
+    }
+  }
+
+  // ==================== VIEWS ====================
+  function buildFullPool() {
+    const pool = [];
+    PARTS.forEach((p) => p.chapters.forEach((c) => c.quiz.forEach((q) => pool.push({ ...q, tag: `Ch ${c.number}` }))));
+    return pool;
+  }
+
+  function renderHome(recordState = true) {
+    currentView = 'home'; currentSectionId = null;
+    if (recordState) { state.lastView = 'home'; saveState(); }
+    setAccent('#fb923c', 'rgba(251, 146, 60, 0.14)');
+    el.topbarEyebrow.textContent = 'Java Mastery';
+    el.topbarTitle.textContent = 'JavaCraft';
+    updateBookmarkIcon(); updateBottomNav('home'); el.scrollProgressBar.style.width = '0%';
+
+    const total = ALL_SECTIONS.length;
+    const done = state.completed.filter((id) => SECTION_MAP.has(id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const totalQ = buildFullPool().length;
+    const lastEntry = state.lastSectionId ? SECTION_MAP.get(state.lastSectionId) : null;
+    const firstEntry = ALL_SECTIONS[0];
+
+    el.mainContent.innerHTML = `
+      <section class="hero-card">
+        <span class="hero-badge">☕ Dark Mode · Offline PWA · Copyable Code</span>
+        <h1 class="hero-title">From Java Basics to<br>Developer Mastery</h1>
+        <p class="hero-desc">
+          Learn Java step by step in simple English — with syntax-highlighted runnable examples, output drills, visual diagrams, and ${totalQ} interview-ready practice MCQs.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" id="heroStartBtn">${lastEntry ? `Continue · ${lastEntry.sec.num}` : 'Start Learning · 1.1'}</button>
+          <button class="btn" id="heroQuizBtn">Practice ${totalQ} MCQs</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><span class="stat-val">${pct}%</span><span class="stat-lbl">Mastered</span></div>
+          <div class="stat-pill"><span class="stat-val">11</span><span class="stat-lbl">Chapters</span></div>
+          <div class="stat-pill"><span class="stat-val">${totalQ}</span><span class="stat-lbl">MCQs</span></div>
+        </div>
+      </section>
+
+      ${lastEntry ? `
+        <div class="resume-card" id="resumeCard" role="button" tabindex="0">
+          <div>
+            <div class="resume-eyebrow">⏱ Resume Where You Stopped</div>
+            <div class="resume-title">${lastEntry.sec.num} ${lastEntry.sec.title}</div>
+            <div class="resume-meta">Ch ${lastEntry.ch.number} · ${lastEntry.ch.title}${state.scrollRatioBySection[lastEntry.sec.id] > 0.04 ? ` · ${Math.round(state.scrollRatioBySection[lastEntry.sec.id] * 100)}% read` : ''}</div>
+          </div>
+          <div class="resume-cta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </div>
+        </div>
+      ` : ''}
+
+      <h2 class="section-heading">Your 4-Step Learning Path</h2>
+      <div class="vol-grid">
+        ${PARTS.map((part) => {
+          const st = getPartStats(part);
+          return `
+            <button class="vol-card" data-open-part="${part.id}" style="--card-color:${part.color};--card-soft:${part.softColor}">
+              <div class="vol-card-top">
+                <span class="vol-tag">Part ${part.number}</span>
+                <span class="vol-pct">${st.done}/${st.total} done</span>
+              </div>
+              <h3>${part.title}</h3>
+              <p>${part.description}</p>
+              <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%"></div></div>
+            </button>`;
+        }).join('')}
+      </div>
+
+      <div class="tip-card">
+        <strong>📲 Install on Your Phone (Works Offline!)</strong>
+        <b>Android (Chrome):</b> Menu (<code>⋮</code>) → <em>Install app</em> or <em>Add to Home screen</em>.<br>
+        <b>iPhone (Safari):</b> Share (<code>□↑</code>) → <em>Add to Home Screen</em>.<br>
+        Every time you reopen JavaCraft, it resumes right where you stopped reading!
+      </div>
+    `;
+
+    $('heroStartBtn').addEventListener('click', () => openSection(lastEntry ? lastEntry.sec.id : firstEntry.sec.id));
+    $('heroQuizBtn').addEventListener('click', renderQuizHome);
+    const rc = $('resumeCard');
+    if (rc && lastEntry) rc.addEventListener('click', () => openSection(lastEntry.sec.id));
+    el.mainContent.querySelectorAll('[data-open-part]').forEach((b) => b.addEventListener('click', () => renderChapters(b.dataset.openPart)));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    renderSidebar();
+  }
+
+  function renderChapters(partFilter = 'all', recordState = true) {
+    currentView = 'chapters'; currentSectionId = null; activePartFilter = partFilter;
+    if (recordState) { state.lastView = 'chapters'; saveState(); }
+    const sel = PARTS.find((p) => p.id === partFilter);
+    setAccent(sel ? sel.color : '#fb923c', sel ? sel.softColor : 'rgba(251, 146, 60, 0.14)');
+    el.topbarEyebrow.textContent = 'Learning Path';
+    el.topbarTitle.textContent = sel ? `Part ${sel.number}: ${sel.shortTitle}` : 'All 11 Chapters';
+    updateBookmarkIcon(); updateBottomNav('chapters'); el.scrollProgressBar.style.width = '0%';
+
+    const listParts = sel ? [sel] : PARTS;
+    el.mainContent.innerHTML = `
+      <div class="filter-pills">
+        <button class="filter-pill ${partFilter === 'all' ? 'active' : ''}" data-pf="all">All Parts</button>
+        ${PARTS.map((p) => `<button class="filter-pill ${partFilter === p.id ? 'active' : ''}" data-pf="${p.id}">Part ${p.number}: ${p.shortTitle}</button>`).join('')}
+      </div>
+      ${listParts.map((part) => part.chapters.map((ch) => `
+        <div class="chapter-block" style="--card-color:${part.color};--card-soft:${part.softColor}">
+          <div class="chapter-block-head">
+            <div>
+              <span class="chapter-num-pill">Part ${part.number} · Chapter ${ch.number}</span>
+              <h3>${ch.title}</h3>
+              <p class="chapter-block-sub">${ch.subtitle}</p>
+            </div>
+            <button class="chip-btn" data-ch-quiz="${ch.id}">Quiz (${ch.quiz.length})</button>
+          </div>
+          <div class="topic-list">
+            ${ch.sections.map((s) => `
+              <button class="topic-row ${isDone(s.id) ? 'done' : ''} ${state.lastSectionId === s.id ? 'active' : ''}" data-open-sec="${s.id}">
+                <div class="topic-row-left">
+                  <span class="topic-num">${s.num}</span>
+                  <div>
+                    <div class="topic-title">${s.title}</div>
+                    <div class="topic-meta">${s.readTime} read${state.lastSectionId === s.id ? ' · Last stopped here' : ''}</div>
+                  </div>
+                </div>
+                <span class="topic-check">✓</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')).join('')}
+    `;
+
+    el.mainContent.querySelectorAll('[data-pf]').forEach((b) => b.addEventListener('click', () => renderChapters(b.dataset.pf)));
+    el.mainContent.querySelectorAll('[data-open-sec]').forEach((b) => b.addEventListener('click', () => openSection(b.dataset.openSec)));
+    el.mainContent.querySelectorAll('[data-ch-quiz]').forEach((b) => b.addEventListener('click', () => startQuizForChapter(b.dataset.chQuiz)));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    renderSidebar();
+  }
+
+  function openSection(secId, opts = {}) {
+    const entry = SECTION_MAP.get(secId);
+    if (!entry) return renderHome();
+    const { part, ch, sec, index } = entry;
+
+    currentView = 'lesson'; currentSectionId = sec.id;
+    state.lastView = 'lesson'; state.lastSectionId = sec.id;
+    if (!state.expandedChapters.includes(ch.id)) state.expandedChapters.push(ch.id);
+    saveState();
+
+    setAccent(part.color, part.softColor);
+    el.topbarEyebrow.textContent = `Part ${part.number} · Ch ${ch.number} ${ch.title}`;
+    el.topbarTitle.textContent = `${sec.num} ${sec.title}`;
+    updateBookmarkIcon(); updateBottomNav('lesson');
+
+    const prev = index > 0 ? ALL_SECTIONS[index - 1] : null;
+    const next = index < ALL_SECTIONS.length - 1 ? ALL_SECTIONS[index + 1] : null;
+    const done = isDone(sec.id);
+
+    el.mainContent.innerHTML = `
+      <article class="lesson">
+        <header class="lesson-header">
+          <div class="lesson-badges">
+            <span class="badge">Part ${part.number} · Chapter ${ch.number}</span>
+            <span class="badge badge-muted">${sec.num}</span>
+            <span class="badge badge-muted">⏱ ${sec.readTime} read</span>
+          </div>
+          <h1 class="lesson-title">${sec.title}</h1>
+          <p class="lesson-tldr">${sec.tldr}</p>
+        </header>
+        <div class="lesson-body">${sec.blocks.map(renderBlock).join('')}</div>
+        <footer class="lesson-footer">
+          <button class="btn mark-done-btn ${done ? 'btn-success' : 'btn-primary'}" id="markDoneBtn">
+            ${done ? '✓ Completed — Tap to mark unread' : 'Mark Topic as Complete'}
+          </button>
+          <div class="lesson-nav-pair">
+            <button class="nav-card-btn prev" id="prevSecBtn" ${prev ? '' : 'disabled'}>
+              <span class="nav-card-dir">← Previous</span>
+              <span class="nav-card-title">${prev ? `${prev.sec.num} ${prev.sec.title}` : 'Start of guide'}</span>
+            </button>
+            <button class="nav-card-btn next" id="nextSecBtn" ${next ? '' : 'disabled'}>
+              <span class="nav-card-dir">Next →</span>
+              <span class="nav-card-title">${next ? `${next.sec.num} ${next.sec.title}` : 'All done!'}</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+    `;
+
+    wireCopyButtons(el.mainContent);
+    $('markDoneBtn').addEventListener('click', () => {
+      toggleDone(sec.id);
+      const now = isDone(sec.id);
+      const b = $('markDoneBtn');
+      b.className = `btn mark-done-btn ${now ? 'btn-success' : 'btn-primary'}`;
+      b.textContent = now ? '✓ Completed — Tap to mark unread' : 'Mark Topic as Complete';
+    });
+    if (prev) $('prevSecBtn').addEventListener('click', () => openSection(prev.sec.id, { fromTop: true }));
+    if (next) {
+      $('nextSecBtn').addEventListener('click', () => {
+        if (!isDone(sec.id)) { state.completed.push(sec.id); saveState(); updateProgressUI(); }
+        openSection(next.sec.id, { fromTop: true });
+      });
+    }
+
+    renderSidebar();
+    if (opts.fromTop) {
+      state.scrollRatioBySection[sec.id] = 0; saveState();
+      window.scrollTo({ top: 0, behavior: 'instant' }); el.scrollProgressBar.style.width = '0%';
+    } else {
+      restoreScrollForSection(sec.id);
+      if (opts.showResumeToast) showToast(`Resumed where you stopped · ${sec.num} ${sec.title}`, 3200);
+    }
+  }
+
+  // ==================== QUIZ VIEW (Shuffled Questions + Options!) ====================
+  function shuffleList(arr) {
+    const c = arr.slice();
+    for (let i = c.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [c[i], c[j]] = [c[j], c[i]];
+    }
+    return c;
+  }
+
+  function prepareQuizQuestion(q) {
+    const pairs = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+    const mixed = shuffleList(pairs);
+    return { ...q, options: mixed.map((p) => p.text), answer: mixed.findIndex((p) => p.isCorrect) };
+  }
+
+  function startMixedQuiz(id, title, limit) {
+    const pool = shuffleList(buildFullPool());
+    const questions = (limit ? pool.slice(0, limit) : pool).map(prepareQuizQuestion);
+    quizSession = { id, title, questions, idx: 0, score: 0, answered: false, missed: [], isMixed: true };
+    renderQuizQuestion();
+  }
+
+  function renderQuizHome() {
+    currentView = 'quiz'; currentSectionId = null; quizSession = null;
+    state.lastView = 'quiz'; saveState();
+    setAccent('#34d399', 'rgba(52, 211, 153, 0.14)');
+    el.topbarEyebrow.textContent = 'Practice';
+    el.topbarTitle.textContent = 'Java Quizzes';
+    updateBookmarkIcon(); updateBottomNav('quiz'); el.scrollProgressBar.style.width = '0%';
+
+    const totalQ = buildFullPool().length;
+    el.mainContent.innerHTML = `
+      <h1 class="lesson-title" style="margin-bottom:6px;">Practice Java MCQs</h1>
+      <p class="lesson-tldr" style="margin-bottom:18px;"><strong>${totalQ} questions</strong> covering all 50 PDF MCQs + extra developer questions — shuffled every time with explanations!</p>
+      <div class="quiz-picker">
+        <button class="quiz-vol-btn" id="quizQuickBtn" style="--card-color:#38bdf8">
+          <div><strong>⚡ Quick Mixed Quiz (10 Questions)</strong><span>Fast revision across all 11 chapters</span></div>
+          <span class="chip-btn">Start</span>
+        </button>
+        <button class="quiz-vol-btn" id="quizDeepBtn" style="--card-color:#a78bfa">
+          <div><strong>🔥 Deep Practice Mode (25 Questions)</strong><span>Stronger interview prep session</span></div>
+          <span class="chip-btn">Start</span>
+        </button>
+        <button class="quiz-vol-btn" id="quizMegaBtn" style="--card-color:#fbbf24">
+          <div><strong>🏆 Mega Java Exam (${totalQ} Questions)</strong><span>Every single question${state.quizBest.mega !== undefined ? ` · Best: ${state.quizBest.mega}/${totalQ}` : ''}</span></div>
+          <span class="chip-btn">Go</span>
+        </button>
+        ${PARTS.map((p) => p.chapters.map((ch) => {
+          const best = state.quizBest[ch.id];
+          return `
+            <button class="quiz-vol-btn" data-qch="${ch.id}" style="--card-color:${p.color}">
+              <div><strong>Ch ${ch.number}: ${ch.title}</strong><span>${ch.quiz.length} questions${best !== undefined ? ` · Best: ${best}/${ch.quiz.length}` : ''}</span></div>
+              <span class="chip-btn">Play</span>
+            </button>`;
+        }).join('')).join('')}
+      </div>
+    `;
+    $('quizQuickBtn').addEventListener('click', () => startMixedQuiz('mixed10', 'Quick Mixed (10)', 10));
+    $('quizDeepBtn').addEventListener('click', () => startMixedQuiz('mixed25', 'Deep Practice (25)', 25));
+    $('quizMegaBtn').addEventListener('click', () => startMixedQuiz('mega', `Mega Java Exam (${totalQ})`, null));
+    el.mainContent.querySelectorAll('[data-qch]').forEach((b) => b.addEventListener('click', () => startQuizForChapter(b.dataset.qch)));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function startQuizForChapter(chId) {
+    const info = CHAPTER_MAP.get(chId);
+    if (!info) return;
+    currentView = 'quiz'; currentSectionId = null;
+    setAccent(info.part.color, info.part.softColor);
+    updateBookmarkIcon(); updateBottomNav('quiz');
+    quizSession = {
+      id: chId,
+      title: `Ch ${info.ch.number}: ${info.ch.title}`,
+      questions: shuffleList(info.ch.quiz.map((q) => ({ ...q, tag: `Ch ${info.ch.number}` }))).map(prepareQuizQuestion),
+      idx: 0, score: 0, answered: false, missed: [], isMixed: false
+    };
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    if (!quizSession) return renderQuizHome();
+    el.topbarEyebrow.textContent = 'Quiz';
+    el.topbarTitle.textContent = quizSession.title;
+
+    if (quizSession.idx >= quizSession.questions.length) {
+      const total = quizSession.questions.length;
+      const pct = Math.round((quizSession.score / total) * 100);
+      if (quizSession.id === 'mega' || !quizSession.isMixed) {
+        const prev = state.quizBest[quizSession.id] || 0;
+        if (quizSession.score > prev) { state.quizBest[quizSession.id] = quizSession.score; saveState(); }
+      }
+      const missedCount = quizSession.missed.length;
+      el.mainContent.innerHTML = `
+        <div class="quiz-card" style="text-align:center;padding:32px 20px;">
+          <div style="font-size:2.4rem;margin-bottom:8px;">${pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
+          <h2 style="margin:0 0 6px;color:var(--text);">You scored ${quizSession.score} / ${total} (${pct}%)</h2>
+          <p style="margin:0 0 22px;color:var(--text-muted);font-size:0.9rem;">
+            ${pct >= 80 ? 'Awesome Java mastery! Keep sharpening with code drills.' : pct >= 50 ? 'Solid progress — review the ones you missed!' : 'No stress — check the missed explanations and retry!'}
+          </p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            ${missedCount > 0 ? `<button class="btn btn-primary" id="retryMissedBtn">Review Missed (${missedCount})</button>` : ''}
+            <button class="btn ${missedCount > 0 ? '' : 'btn-primary'}" id="retryQuizBtn">Shuffle &amp; Retry</button>
+            <button class="btn" id="backQuizzesBtn">All Quizzes</button>
+          </div>
+        </div>`;
+      if (missedCount > 0) {
+        $('retryMissedBtn').addEventListener('click', () => {
+          quizSession = { id: 'missed', title: `Missed Review (${missedCount})`, questions: shuffleList(quizSession.missed).map(prepareQuizQuestion), idx: 0, score: 0, answered: false, missed: [], isMixed: true };
+          renderQuizQuestion();
+        });
+      }
+      $('retryQuizBtn').addEventListener('click', () => {
+        quizSession.questions = shuffleList(quizSession.questions).map(prepareQuizQuestion);
+        quizSession.idx = 0; quizSession.score = 0; quizSession.answered = false; quizSession.missed = [];
+        renderQuizQuestion();
+      });
+      $('backQuizzesBtn').addEventListener('click', renderQuizHome);
+      return;
+    }
+
+    const q = quizSession.questions[quizSession.idx];
+    el.mainContent.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span>${q.tag} · Question ${quizSession.idx + 1} of ${quizSession.questions.length}</span>
+          <span>Score: ${quizSession.score}</span>
+        </div>
+        <h2 class="quiz-q">${escapeHtml(q.q)}</h2>
+        <div class="quiz-options">
+          ${q.options.map((opt, i) => `<button class="quiz-opt" data-opt="${i}">${escapeHtml(opt)}</button>`).join('')}
+        </div>
+        <div id="quizExplainWrap"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-sm" id="quitQuizBtn">Exit</button>
+          <button class="btn btn-sm btn-primary" id="nextQBtn" disabled>${quizSession.idx === quizSession.questions.length - 1 ? 'See Score' : 'Next →'}</button>
+        </div>
+      </div>`;
+
+    el.mainContent.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (quizSession.answered) return;
+        quizSession.answered = true;
+        const pick = Number(btn.dataset.opt);
+        const correct = pick === q.answer;
+        if (correct) quizSession.score++; else quizSession.missed.push(q);
+        el.mainContent.querySelectorAll('[data-opt]').forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add('correct');
+          else if (i === pick) b.classList.add('wrong');
+        });
+        $('quizExplainWrap').innerHTML = `<div class="quiz-explain"><strong>${correct ? '✅ Spot on!' : '💡 Not quite:'}</strong> ${escapeHtml(q.explain)}</div>`;
+        $('nextQBtn').disabled = false;
+      });
+    });
+    $('quitQuizBtn').addEventListener('click', renderQuizHome);
+    $('nextQBtn').addEventListener('click', () => { quizSession.idx++; quizSession.answered = false; renderQuizQuestion(); });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ==================== CODE LABS / DRILLS & CHEAT SHEETS ====================
+  function renderLabs() {
+    currentView = 'labs'; currentSectionId = null;
+    state.lastView = 'labs'; saveState();
+    setAccent('#a78bfa', 'rgba(167, 139, 250, 0.14)');
+    el.topbarEyebrow.textContent = 'Code Practice';
+    el.topbarTitle.textContent = 'Output Drills & Cheat Sheets';
+    updateBookmarkIcon(); updateBottomNav('labs'); el.scrollProgressBar.style.width = '0%';
+
+    el.mainContent.innerHTML = `
+      <h1 class="lesson-title" style="margin-bottom:6px;">Predict the Output Drills</h1>
+      <p class="lesson-tldr" style="margin-bottom:18px;">Read the snippet, guess what prints in your head, then tap <strong>Reveal Output</strong> to check!</p>
+      ${DRILLS.map((d, i) => `
+        <div class="drill-card">
+          <div class="drill-head">
+            <span class="drill-title">${d.title}</span>
+            <span class="badge badge-muted">${d.level}</span>
+          </div>
+          ${renderCodeCard('Snippet #' + (i + 1), d.code, '')}
+          <div style="margin-top:10px;">
+            <button class="btn btn-sm" data-reveal-drill="${i}">👀 Reveal Output</button>
+          </div>
+          <div class="drill-reveal" id="drill-${i}">
+            <strong style="color:#34d399;font-size:0.75rem;text-transform:uppercase;">Printed Output</strong>
+            <pre>${escapeHtml(d.output)}</pre>
+            <div>${escapeHtml(d.explain)}</div>
+          </div>
+        </div>
+      `).join('')}
+
+      <h2 class="section-heading">Quick Java Access Modifiers Matrix</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Modifier</th><th>Same Class</th><th>Same Pkg</th><th>Subclass (Other)</th><th>World</th></tr></thead>
+          <tbody>
+            <tr><td><code>private</code></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+            <tr><td><code>default</code></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+            <tr><td><code>protected</code></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+            <tr><td><code>public</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">Java 8 Primitives Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Size</th><th>Default</th><th>Wrapper</th></tr></thead>
+          <tbody>
+            <tr><td><code>byte</code></td><td>1 byte</td><td>0</td><td><code>Byte</code></td></tr>
+            <tr><td><code>short</code></td><td>2 bytes</td><td>0</td><td><code>Short</code></td></tr>
+            <tr><td><code>int</code></td><td>4 bytes</td><td>0</td><td><code>Integer</code></td></tr>
+            <tr><td><code>long</code></td><td>8 bytes</td><td>0L</td><td><code>Long</code></td></tr>
+            <tr><td><code>float</code></td><td>4 bytes</td><td>0.0f</td><td><code>Float</code></td></tr>
+            <tr><td><code>double</code></td><td>8 bytes</td><td>0.0</td><td><code>Double</code></td></tr>
+            <tr><td><code>char</code></td><td>2 bytes</td><td>'\\u0000'</td><td><code>Character</code></td></tr>
+            <tr><td><code>boolean</code></td><td>1 bit</td><td>false</td><td><code>Boolean</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    wireCopyButtons(el.mainContent);
+    el.mainContent.querySelectorAll('[data-reveal-drill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById('drill-' + btn.dataset.revealDrill);
+        const open = box.classList.toggle('open');
+        btn.textContent = open ? '🙈 Hide Output' : '👀 Reveal Output';
+      });
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ==================== SAVED ====================
+  function renderSaved() {
+    currentView = 'saved'; currentSectionId = null;
+    state.lastView = 'saved'; saveState();
+    setAccent('#fbbf24', 'rgba(251, 191, 36, 0.14)');
+    el.topbarEyebrow.textContent = 'Bookmarks';
+    el.topbarTitle.textContent = 'Saved Topics';
+    updateBookmarkIcon(); updateBottomNav('saved'); el.scrollProgressBar.style.width = '0%';
+
+    const items = state.bookmarks.map((id) => SECTION_MAP.get(id)).filter(Boolean);
+    el.mainContent.innerHTML = `
+      <h1 class="lesson-title" style="margin-bottom:6px;">Saved for Revision</h1>
+      <p class="lesson-tldr" style="margin-bottom:18px;">Keep tricky Java topics right here for quick exam review.</p>
+      ${items.length ? `
+        <div class="topic-list">
+          ${items.map(({ part, ch, sec }) => `
+            <div class="topic-row ${isDone(sec.id) ? 'done' : ''}" data-open-sec="${sec.id}" style="--card-color:${part.color}">
+              <div class="topic-row-left">
+                <span class="topic-num">${sec.num}</span>
+                <div><div class="topic-title">${sec.title}</div><div class="topic-meta">Part ${part.number} · Ch ${ch.number} ${ch.title}</div></div>
+              </div>
+              <button class="icon-btn" data-rm-bm="${sec.id}" aria-label="Remove bookmark">✕</button>
+            </div>`).join('')}
+        </div>
+      ` : `<div class="empty-state"><strong>No saved topics yet</strong><span>Tap the bookmark icon in the top bar while reading any lesson to save it here.</span></div>`}
+    `;
+
+    el.mainContent.querySelectorAll('[data-open-sec]').forEach((r) => {
+      r.addEventListener('click', (e) => { if (!e.target.closest('[data-rm-bm]')) openSection(r.dataset.openSec); });
+    });
+    el.mainContent.querySelectorAll('[data-rm-bm]').forEach((b) => {
+      b.addEventListener('click', () => { toggleBookmark(b.dataset.rmBm); renderSaved(); });
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ==================== SEARCH ====================
+  function stripTags(s) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  const SEARCH_INDEX = ALL_SECTIONS.map((entry) => {
+    const parts = [entry.sec.title, entry.sec.tldr];
+    entry.sec.blocks.forEach((b) => {
+      if (b.html) parts.push(stripTags(b.html));
+      if (b.text) parts.push(b.text);
+      if (b.code) parts.push(b.code);
+      if (b.cards) b.cards.forEach((c) => parts.push(`${c.title} ${stripTags(c.body)}`));
+      if (b.rows) b.rows.forEach((r) => parts.push(r.map(stripTags).join(' ')));
+      if (b.list) b.list.forEach((l) => parts.push(stripTags(l)));
+    });
+    return { ...entry, haystack: parts.join(' ').toLowerCase(), snippet: stripTags(entry.sec.tldr) };
+  });
+
+  function runSearch(query) {
+    const q = (query || '').trim().toLowerCase();
+    if (!q) {
+      el.searchResults.innerHTML = `<div class="search-empty">Try searching: <b>JVM</b>, <b>static</b>, <b>override</b>, <b>equals</b>, <b>lambda</b>, <b>ArrayList</b>, or <b>try-catch</b>.</div>`;
+      return;
+    }
+    const matches = SEARCH_INDEX.filter((m) => m.sec.title.toLowerCase().includes(q) || m.ch.title.toLowerCase().includes(q) || m.haystack.includes(q)).slice(0, 12);
+    if (!matches.length) {
+      el.searchResults.innerHTML = `<div class="search-empty">No topics matched "<b>${escapeHtml(query)}</b>".</div>`;
+      return;
+    }
+    el.searchResults.innerHTML = matches.map((m) => `
+      <button class="search-item" data-search-sec="${m.sec.id}">
+        <span class="search-item-meta" style="color:${m.part.color}">Part ${m.part.number} · Ch ${m.ch.number} · ${m.sec.num}</span>
+        <span class="search-item-title">${m.sec.title}</span>
+        <span class="search-item-snippet">${m.snippet}</span>
+      </button>`).join('');
+    el.searchResults.querySelectorAll('[data-search-sec]').forEach((b) => {
+      b.addEventListener('click', () => { el.searchOverlay.hidden = true; openSection(b.dataset.searchSec, { fromTop: true }); });
+    });
+  }
+
+  // ==================== EVENTS ====================
+  el.menuBtn.addEventListener('click', openSidebar);
+  el.closeSidebarBtn.addEventListener('click', closeSidebar);
+  el.sidebarBackdrop.addEventListener('click', closeSidebar);
+  el.brandHomeBtn.addEventListener('click', () => { closeSidebar(); renderHome(); });
+  el.bookmarkPageBtn.addEventListener('click', () => { if (currentView === 'lesson' && currentSectionId) toggleBookmark(currentSectionId); });
+
+  el.searchToggleBtn.addEventListener('click', () => { el.searchOverlay.hidden = false; el.searchInput.value = ''; runSearch(''); setTimeout(() => el.searchInput.focus(), 40); });
+  el.searchCloseBtn.addEventListener('click', () => { el.searchOverlay.hidden = true; });
+  el.searchOverlay.addEventListener('click', (e) => { if (e.target === el.searchOverlay) el.searchOverlay.hidden = true; });
+  el.searchInput.addEventListener('input', () => runSearch(el.searchInput.value));
+
+  el.readerPrefsBtn.addEventListener('click', (e) => { e.stopPropagation(); el.prefsPopover.hidden = !el.prefsPopover.hidden; });
+  document.addEventListener('click', (e) => { if (!el.prefsPopover.hidden && !el.prefsPopover.contains(e.target) && e.target !== el.readerPrefsBtn) el.prefsPopover.hidden = true; });
+  el.fontDecBtn.addEventListener('click', () => { state.fontSize = Math.max(14, state.fontSize - 1); applyPrefs(); saveState(); });
+  el.fontIncBtn.addEventListener('click', () => { state.fontSize = Math.min(20, state.fontSize + 1); applyPrefs(); saveState(); });
+  document.querySelectorAll('button[data-shade]').forEach((b) => b.addEventListener('click', () => { state.shade = b.dataset.shade; applyPrefs(); saveState(); }));
+  el.autoResumeToggle.addEventListener('click', () => { state.autoResume = !state.autoResume; applyPrefs(); saveState(); showToast(state.autoResume ? 'Auto-resume ON' : 'Auto-resume OFF'); });
+  el.resetProgressBtn.addEventListener('click', () => {
+    if (confirm('Reset all JavaCraft reading progress, bookmarks, and saved position?')) {
+      localStorage.removeItem(STORAGE_KEY); state = loadState(); applyPrefs(); updateProgressUI(); el.prefsPopover.hidden = true; renderHome(); showToast('Progress cleared');
+    }
+  });
+
+  document.querySelectorAll('.nav-tab').forEach((t) => {
+    t.addEventListener('click', () => {
+      const v = t.dataset.view;
+      if (v === 'home') renderHome();
+      else if (v === 'chapters') renderChapters(activePartFilter);
+      else if (v === 'quiz') renderQuizHome();
+      else if (v === 'labs') renderLabs();
+      else if (v === 'saved') renderSaved();
+    });
+  });
+
+  window.addEventListener('scroll', () => { updateScrollBarOnly(); clearTimeout(scrollSaveTimer); scrollSaveTimer = setTimeout(captureCurrentScroll, 120); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') captureCurrentScroll(); });
+  window.addEventListener('pagehide', captureCurrentScroll);
+  window.addEventListener('beforeunload', captureCurrentScroll);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredInstallPrompt = e;
+    if (!state.installDismissed) el.installBanner.hidden = false;
+  });
+  el.installAppBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') showToast('JavaCraft installed! 🎉');
+    deferredInstallPrompt = null; el.installBanner.hidden = true;
+  });
+  el.dismissInstallBtn.addEventListener('click', () => { state.installDismissed = true; saveState(); el.installBanner.hidden = true; });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { el.searchOverlay.hidden = true; el.prefsPopover.hidden = true; closeSidebar(); }
+    else if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault(); el.searchOverlay.hidden = false; runSearch(''); setTimeout(() => el.searchInput.focus(), 40);
+    }
+  });
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+
+  // Boot & Auto-resume
+  applyPrefs(); updateProgressUI();
+  if (state.autoResume && state.lastView === 'lesson' && state.lastSectionId && SECTION_MAP.has(state.lastSectionId)) {
+    openSection(state.lastSectionId, { showResumeToast: true });
+  } else if (state.autoResume && state.lastView === 'labs') renderLabs();
+  else if (state.autoResume && state.lastView === 'quiz') renderQuizHome();
+  else if (state.autoResume && state.lastView === 'saved') renderSaved();
+  else if (state.autoResume && state.lastView === 'chapters') renderChapters('all');
+  else renderHome(false);
+})();
+
+</script>
+</body>
+</html>

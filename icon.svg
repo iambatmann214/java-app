@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="jbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17141f"/>
+      <stop offset="55%" stop-color="#121826"/>
+      <stop offset="100%" stop-color="#0b101b"/>
+    </linearGradient>
+    <linearGradient id="jcup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="jsteam" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#jbg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#f97316" stroke-opacity="0.22" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- Steam waves -->
+  <path d="M210 185 C195 155, 228 135, 212 106" fill="none" stroke="url(#jsteam)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M262 182 C247 148, 282 126, 265 92" fill="none" stroke="url(#jsteam)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M312 188 C299 162, 326 144, 314 120" fill="none" stroke="url(#jsteam)" stroke-width="16" stroke-linecap="round"/>
+  <!-- Coffee cup body -->
+  <path d="M148 216 H344 V308 C344 358 302 384 246 384 C190 384 148 358 148 308 Z" fill="url(#jcup)"/>
+  <!-- Cup handle -->
+  <path d="M342 238 H370 C396 238 410 256 410 282 C410 308 394 326 368 326 H340" fill="none" stroke="#fb923c" stroke-width="22" stroke-linecap="round"/>
+  <!-- Code brackets inside cup -->
+  <path d="M216 266 L190 294 L216 322" fill="none" stroke="#0d1117" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 266 L302 294 L276 322" fill="none" stroke="#0d1117" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="255" y1="262" x2="237" y2="326" stroke="#0d1117" stroke-width="16" stroke-linecap="round"/>
+  <!-- Saucer -->
+  <rect x="128" y="396" width="256" height="22" rx="11" fill="#38bdf8"/>
+</svg>
